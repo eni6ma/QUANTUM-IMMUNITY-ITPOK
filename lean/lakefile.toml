@@ -1,0 +1,6 @@
+name = "ITPoK"
+version = "0.1.0"
+defaultTargets = ["ITPoK"]
+
+[[lean_lib]]
+name = "ITPoK"

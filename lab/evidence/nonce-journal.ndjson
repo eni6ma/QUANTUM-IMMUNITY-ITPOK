@@ -1,0 +1,2 @@
+{"seq":0,"prev":"0000000000000000000000000000000000000000000000000000000000000000","nonce":"9001","sid":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","state":"STATE_BURNED","verdict":"PENDING","hash":"3bddc9ce8199614478b2a4c4cb1c37ac8ceaef5aecd41bb62d34a56e68a6ac63"}
+{"seq":1,"prev":"3bddc9ce8199614478b2a4c4cb1c37ac8ceaef5aecd41bb62d34a56e68a6ac63","nonce":"9001","sid":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","state":"STATE_RETIRED","verdict":"ACCEPT","hash":"695f56bc78b1fcabc9672b9775c6d071527d5b5461ed291a87cfb25ae19e2301"}

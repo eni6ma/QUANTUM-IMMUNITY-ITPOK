@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ITPoK Lab Validation Evidence Report</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 0.42in 0.45in 0.46in 0.45in;
+    @bottom-left {
+      content: "Quantum Immunity of ITPoK · Lab Validation Report (HTTP6.org Report Style)";
+      font-family: "IBM Plex Sans", -apple-system, sans-serif;
+      font-size: 7.5pt;
+      color: #3c5fa8;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 7.5pt;
+      color: #3c5fa8;
+    }
+  }
+  :root {
+    --paper: #ffffff;
+    --ink: #174ea6;
+    --accent: #155ab4;
+    --muted: #3c5fa8;
+    --border: #d2e3fc;
+    --banner-bg: #e8f0fe;
+    --danger-soft: #7a1f3d;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    font-size: 8.1pt;
+    line-height: 1.34;
+  }
+  .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+  .small { font-size: 7.0pt; word-break: break-word; }
+  .xs { font-size: 6.5pt; }
+  .hero {
+    background: var(--banner-bg);
+    border: 1.5px solid var(--border);
+    border-top: 5px solid var(--ink);
+    border-radius: var(--radius);
+    padding: 14px 18px 12px;
+    margin-bottom: 10px;
+  }
+  .hero-kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7.2pt;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  h1 {
+    margin: 0 0 4px;
+    font-size: 17pt;
+    line-height: 1.15;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero-sub {
+    margin: 0 0 8px;
+    font-size: 8.8pt;
+    color: var(--muted);
+  }
+  h2 {
+    font-size: 11pt;
+    color: var(--ink);
+    border-bottom: 1.5px solid var(--border);
+    padding-bottom: 3px;
+    margin: 10px 0 6px;
+  }
+  h3 {
+    margin: 0;
+    font-size: 9.4pt;
+    color: var(--ink);
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .kpi {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 10px;
+  }
+  .kpi-val {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 13pt;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .kpi-lbl {
+    font-size: 7pt;
+    color: var(--muted);
+    margin-top: 1px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .badge.pass { background: #e8f0fe; color: #174ea6; border: 1px solid #155ab4; }
+  .badge.fail { background: #fce8ee; color: #7a1f3d; border: 1px solid #7a1f3d; }
+  .stage-pill {
+    display: inline-block;
+    background: var(--ink);
+    color: #ffffff;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    margin-right: 8px;
+  }
+  .card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 11px;
+    margin-bottom: 8px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+    margin-bottom: 5px;
+  }
+  .narrative {
+    margin: 0 0 5px;
+    color: var(--muted);
+    font-size: 7.6pt;
+  }
+  .substep {
+    background: #f8fbff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 8px;
+    margin-top: 4px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .substep-head {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 3px;
+    font-size: 7.8pt;
+  }
+  .substep-head .badge { margin-left: auto; }
+  .step-tag {
+    background: #e8f0fe;
+    color: var(--accent);
+    font-size: 6.4pt;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+  }
+  .kv-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 10px;
+    font-size: 7.1pt;
+  }
+  .kv-grid .span2 { grid-column: 1 / -1; }
+  .lbl {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 6.2pt;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .hash-line {
+    border-top: 1px dashed var(--border);
+    padding-top: 2px;
+    margin-top: 1px;
+    color: var(--muted);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 6.9pt;
+    margin: 4px 0 6px;
+  }
+  th {
+    background: var(--banner-bg);
+    color: var(--ink);
+    text-align: left;
+    padding: 3.5px 5px;
+    border: 1px solid var(--border);
+    font-weight: 700;
+  }
+  td {
+    padding: 2.8px 5px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #fafcff; }
+  .page-break { page-break-before: always; }
+  .avoid-break { break-inside: auto; page-break-inside: auto; }
+  .chart-wrap { margin: 4px 0 6px; text-align: center; }
+  .chart-wrap svg { max-height: 150px; width: auto; display: block; margin: 0 auto; }
+  .meta-box {
+    background: #f6f9ff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 8.1pt;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1: COVER & EXECUTIVE SUMMARY -->
+<div class="hero">
+  <div class="hero-kicker">ENI6MA · ROSARIO CYBERNETICS · HTTP6.ORG VISUAL REPORT FORMAT</div>
+  <h1>ITPoK One-Shot Lab Validation &amp; Evidence Report</h1>
+  <p class="hero-sub">Cryptographic proof validation, hash-chained execution log, and Lean 4.37.1 theorem cross-reference for <em>Quantum Immunity of Information-Theoretic Proofs of Knowledge</em>.</p>
+  <div><span class="badge pass">CHAIN VERIFIED</span> &nbsp;<span class="badge pass">PUBLIC BINARY RELEASE</span> &nbsp;<span class="badge pass">ZERO SOURCE SHIPPED</span></div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi">
+    <div class="kpi-val">24/24</div>
+    <div class="kpi-lbl">Evidence-Logged Steps Passed</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">0.0000</div>
+    <div class="kpi-lbl">Bits Mutual Info (F_5 &amp; F_17)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">33/289</div>
+    <div class="kpi-lbl">Worst-Case Hits (&le; 49/289)</div>
+  </div>
+  <div class="kpi">
+    <div class="kpi-val">OK</div>
+    <div class="kpi-lbl">Independent Chain Replay</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Executive Verification Summary</h3></div>
+  <p class="narrative">
+    This multi-page report is synthesized directly from the hash-chained evidence logs produced by the standalone
+    pre-compiled <span class="mono">itpok-lab</span> binary. Before rendering, the report generator independently
+    replayed both <span class="mono">evidence-log.ndjson</span> (24 chained records) and
+    <span class="mono">nonce-journal.ndjson</span> (2 burn-before-validate records) from
+    genesis <span class="mono">0^64</span> and confirmed every SHA-256 link.
+  </p>
+  <table>
+    <tr><th style="width:28%;">Manifest Field</th><th>Verified Value</th></tr>
+    <tr><td>Companion White Paper</td><td>Quantum Immunity of Information-Theoretic Proofs of Knowledge</td></tr>
+    <tr><td>Lean 4 Formalization Toolchain</td><td class="mono">leanprover/lean4:v4.37.1</td></tr>
+    <tr><td>Evidence Chain Genesis</td><td class="mono xs">0000000000000000000000000000000000000000000000000000000000000000</td></tr>
+    <tr><td>Evidence Chain Tip Hash</td><td class="mono xs">811da8dd21b0c9439cc1d9af0ae1d812f76505fc92b762718a9011823236608c</td></tr>
+    <tr><td>Evidence Log SHA-256</td><td class="mono xs">2bce224d7f43aa6e266b9077da8bd334314e171bd26411e7e1d315b4ff1769b5</td></tr>
+    <tr><td>Nonce Ledger Tip Hash</td><td class="mono xs">695f56bc78b1fcabc9672b9775c6d071527d5b5461ed291a87cfb25ae19e2301</td></tr>
+  </table>
+</div>
+
+<h2>Evidence Hash-Chain Topology</h2>
+<div class="chart-wrap">
+<svg viewBox="0 0 760 112" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="SHA-256 evidence hash chain">
+  <rect x="0" y="0" width="760" height="112" rx="10" fill="#f6f9ff" stroke="#d2e3fc" stroke-width="1.2"/>
+  <rect x="18" y="28" width="110" height="54" rx="8" fill="#e8f0fe" stroke="#174ea6" stroke-width="1.4"/>
+  <text x="73" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#174ea6">GENESIS</text>
+  <text x="73" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0000...0000</text>
+  <line x1="128" y1="55" x2="162" y2="55" stroke="#155ab4" stroke-width="1.8"/>
+  <polygon points="162,51 170,55 162,59" fill="#155ab4"/>
+
+  <rect x="172" y="28" width="118" height="54" rx="8" fill="#ffffff" stroke="#155ab4" stroke-width="1.4"/>
+  <text x="231" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#174ea6">STEP 1</text>
+  <text x="231" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">a466002347...</text>
+  <line x1="290" y1="55" x2="324" y2="55" stroke="#155ab4" stroke-width="1.8"/>
+  <polygon points="324,51 332,55 324,59" fill="#155ab4"/>
+
+  <rect x="334" y="28" width="112" height="54" rx="8" fill="#ffffff" stroke="#d2e3fc" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text x="390" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" fill="#3c5fa8">STEPS 2..23</text>
+  <text x="390" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">SHA-256 linked</text>
+  <line x1="446" y1="55" x2="480" y2="55" stroke="#155ab4" stroke-width="1.8"/>
+  <polygon points="480,51 488,55 480,59" fill="#155ab4"/>
+
+  <rect x="490" y="28" width="118" height="54" rx="8" fill="#ffffff" stroke="#155ab4" stroke-width="1.4"/>
+  <text x="549" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#174ea6">STEP 24</text>
+  <text x="549" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">811da8dd21...</text>
+  <line x1="608" y1="55" x2="634" y2="55" stroke="#174ea6" stroke-width="1.8"/>
+  <polygon points="634,51 642,55 634,59" fill="#174ea6"/>
+
+  <rect x="644" y="28" width="98" height="54" rx="8" fill="#174ea6"/>
+  <text x="693" y="51" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="700" fill="#ffffff">CHAIN TIP</text>
+  <text x="693" y="68" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#e8f0fe">811da8dd21...</text>
+</svg>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Burn-Before-Validate Nonce Ledger Replay (Experiment 4)</h3></div>
+  <table>
+    <tr><th>Seq</th><th>State</th><th>Nonce</th><th>Verdict</th><th>Entry Hash (SHA-256 prefix)</th></tr>
+    <tr>
+          <td class="mono">0</td>
+          <td class="mono">STATE_BURNED</td>
+          <td class="mono">9001</td>
+          <td class="mono">PENDING</td>
+          <td class="mono xs">3bddc9ce8199614478b2a4c4...</td>
+        </tr>
+<tr>
+          <td class="mono">1</td>
+          <td class="mono">STATE_RETIRED</td>
+          <td class="mono">9001</td>
+          <td class="mono">ACCEPT</td>
+          <td class="mono xs">695f56bc78b1fcabc9672b97...</td>
+        </tr>
+  </table>
+  <p class="narrative">
+    Ledger replay confirms <span class="mono">STATE_BURNED</span> is durably written before
+    <span class="mono">STATE_RETIRED</span> and strictly prevents reuse of nonce <span class="mono">9001</span>.
+  </p>
+</div>
+
+<!-- PAGE 2: COMPLETE CROSS-REFERENCE MATRIX -->
+<div class="page-break"></div>
+<h2>Complete Step-to-Paper &amp; Lean 4 Cross-Reference Matrix (24 Steps)</h2>
+<table>
+  <tr><th style="width:5%;">Step</th><th style="width:24%;">Experiment Stage</th><th style="width:17%;">Paper Ref</th><th style="width:45%;">Machine-Checked Lean 4 Theorem</th><th style="width:9%;">Status</th></tr>
+  <tr>
+          <td class="mono">1</td>
+          <td><strong>Exp 1a: Appendix A Setup</strong></td>
+          <td>Eq. 1, Appendix A</td>
+          <td class="mono small">ITPoK.AppendixAF17.appendix_a_k_values</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">2</td>
+          <td><strong>Exp 1f: Appendix A Witness Check</strong></td>
+          <td>Appendix A</td>
+          <td class="mono small">ITPoK.AppendixAF17.appendix_a_witness_valid</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">3</td>
+          <td><strong>Exp 1b: Appendix A Offsets</strong></td>
+          <td>Eq. 2, Appendix A</td>
+          <td class="mono small">ITPoK.AppendixAF17.appendix_a_d_values</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">4</td>
+          <td><strong>Exp 1c: Appendix A Closing</strong></td>
+          <td>Eq. 4, Appendix A</td>
+          <td class="mono small">ITPoK.AppendixAF17.appendix_a_closing</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">5</td>
+          <td><strong>Exp 1d: Silent Wire Join</strong></td>
+          <td>Eq. 5, Appendix A</td>
+          <td class="mono small">ITPoK.ManyToOne.silent_join_identity / ITPoK.AppendixAF17.appendix_a_joined_K</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">6</td>
+          <td><strong>Exp 1e: Algebraic Validation</strong></td>
+          <td>Eq. 6, Appendix A</td>
+          <td class="mono small">ITPoK.OneShotZK.mul_gate_expansion / ITPoK.AppendixAF17.appendix_a_residuals</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">7</td>
+          <td><strong>Exp 2a: Pre-Join 17-to-1 Fiber</strong></td>
+          <td>Eq. 12a, Lemma 1</td>
+          <td class="mono small">ITPoK.FieldSetup.unique_intercept_for_slope / ITPoK.AppendixAF17.appendix_a_17_to_1_pre_join</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">8</td>
+          <td><strong>Exp 2b: Post-Join 17-to-1 Fiber</strong></td>
+          <td>Lemma 3</td>
+          <td class="mono small">ITPoK.ManyToOne.post_join_q_to_one / ITPoK.AppendixAF17.appendix_a_17_to_1_post_join</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">9</td>
+          <td><strong>Exp 2c: Setup Bijection Round-Trip</strong></td>
+          <td>Eq. 1, Lemma 1</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.FieldSetup.phiSetup_right_inv</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">10</td>
+          <td><strong>Exp 3: F_Q1 (Q1 = 2^130 - 5) End-to-End</strong></td>
+          <td>Appendix F, Eq. 1-6</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.ManyToOne.silent_join_identity</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">11</td>
+          <td><strong>Exp 3: F_Q2 (Q2 = 2^194 - 33) End-to-End</strong></td>
+          <td>Appendix F, Eq. 1-6</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.ManyToOne.silent_join_identity</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">12</td>
+          <td><strong>Exp 4: Burn-Before-Validate</strong></td>
+          <td>Algorithm 3, Lifecycle</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (single-use premise)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">13</td>
+          <td><strong>Exp 4b: Ledger Chain Replay</strong></td>
+          <td>Algorithm 3, Durability</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (replay prevention)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">14</td>
+          <td><strong>Exp 5: Custody Separation</strong></td>
+          <td>Appendix B (E6SHP1 / E6SHV1)</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_right_inv (role-separated share tuples)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">15</td>
+          <td><strong>Exp 5b: Canonical &lt; Q Decoding</strong></td>
+          <td>Appendix B (E6SHV1)</td>
+          <td class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (canonical field representatives)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">16</td>
+          <td><strong>Exp 6a: Cheating Prover Reject</strong></td>
+          <td>Theorem 2, Eq. 6</td>
+          <td class="mono small">ITPoK.QuadraticSoundness.quadratic_at_most_two_roots</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">17</td>
+          <td><strong>Exp 6b: F_17 Soundness Sweep</strong></td>
+          <td>Theorem 2, Eq. 13</td>
+          <td class="mono small">ITPoK.QuadraticSoundness.kappa_formula_exact / ITPoK.QuadraticSoundness.kappa_17_exact</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">18</td>
+          <td><strong>Exp 6c: Minimax Tightness Witness</strong></td>
+          <td>Theorem 2 (tightness)</td>
+          <td class="mono small">ITPoK.QuadraticSoundness.minimax_tightness_witness</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">19</td>
+          <td><strong>Exp 3c: Linear Gate Preservation</strong></td>
+          <td>Eq. 5 (linearity)</td>
+          <td class="mono small">ITPoK.ManyToOne.linear_add_preserves_join / ITPoK.ManyToOne.linear_scale_preserves_join</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">20</td>
+          <td><strong>Exp 7: Witness-Free Simulator</strong></td>
+          <td>Theorem 1, Algorithm 4</td>
+          <td class="mono small">ITPoK.OneShotZK.psi1S_left_inv / ITPoK.OneShotZK.simulator_always_accepts</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">21</td>
+          <td><strong>Exp 7b: Derive_chi Determinism</strong></td>
+          <td>Eq. 3 (Derive_chi)</td>
+          <td class="mono small">ITPoK.OneShotZK.psi1S_left_inv (chi independent of u_*, mu_*, Delta)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">22</td>
+          <td><strong>Exp 8a: F_5 Honest View Law</strong></td>
+          <td>Theorem 1 (I=0)</td>
+          <td class="mono small">ITPoK.OneShotZK.psi1S_right_inv</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">23</td>
+          <td><strong>Exp 8b: F_5 Fixed-Blinder Control</strong></td>
+          <td>Theorem 1 (blinder load-bearing)</td>
+          <td class="mono small">ITPoK.OneShotZK.psi1S_left_inv (free blinder required)</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+<tr>
+          <td class="mono">24</td>
+          <td><strong>Exp 8c: F_17 View Law</strong></td>
+          <td>Theorem 1 (I=0)</td>
+          <td class="mono small">ITPoK.OneShotZK.psi1S_right_inv</td>
+          <td><span class="badge pass">PASS</span></td>
+        </tr>
+</table>
+
+<div class="meta-box">
+  <strong>Independent Re-Verification Rule.</strong> Each line in <span class="mono">evidence-log.ndjson</span> satisfies:<br>
+  <span class="mono xs">entry_hash = SHA-256(step | experiment | paper_ref | lean_theorem | formula | inputs | outputs | status | prev_hash)</span>
+</div>
+
+<!-- PAGES 3+: DETAILED STAGE-BY-STAGE EVIDENCE CARDS -->
+<div class="page-break"></div>
+<h2>Stage-by-Stage Validation Evidence &amp; Lean 4 Pairing</h2>
+
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 1</span>
+            <h3>Appendix A Worked Arithmetic Trace over F_17</h3>
+          </div>
+          <p class="narrative">Demonstrates the complete single-use affine setup, one-time-pad wire masking, blinded closing summary, silent wire joining without witness reconstruction, and algebraic acceptance on w_2 = w_0 * w_1 with target_0 = 9.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 1</span>
+                <strong>Exp 1a: Appendix A Setup</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 1, Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.AppendixAF17.appendix_a_k_values</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">k_j = (mu_j + u_j * Delta) mod 17</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Delta=5, u=[9,4,12,6], mu=[4,2,10,7]</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">k=[15, 5, 2, 3]</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">000000000000000000000000...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">a466002347a1d62e8387d951...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 2</span>
+                <strong>Exp 1f: Appendix A Witness Check</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.AppendixAF17.appendix_a_witness_valid</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">v_0 * v_1 = v_2 = target_0 (mod 17)</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">v=[11,7,9], target_0=9</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">11*7 mod 17 = 9, target_0 = 9, valid=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">a466002347a1d62e8387d951...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">ada579156529adc5abdd8f06...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 3</span>
+                <strong>Exp 1b: Appendix A Offsets</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 2, Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.AppendixAF17.appendix_a_d_values</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">d_j = (v_j - u_j) mod 17</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">v=[11,7,9], u_0..2=[9,4,12]</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">d=[2, 3, 14]</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">ada579156529adc5abdd8f06...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">52cbd7068221dc061baaece4...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 4</span>
+                <strong>Exp 1c: Appendix A Closing</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 4, Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.AppendixAF17.appendix_a_closing</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">U = mu_* + chi_0*A_0; V = u_* + chi_0*A_1; tau_0 = mu_2</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">chi_0=3, A_0=8, A_1=6</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">U=14, V=7, tau_0=10</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">52cbd7068221dc061baaece4...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">514faaea0e747dedd47d4053...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 5</span>
+                <strong>Exp 1d: Silent Wire Join</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 5, Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.ManyToOne.silent_join_identity / ITPoK.AppendixAF17.appendix_a_joined_K</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">K_j = (k_j + d_j * Delta) mod 17</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">k_0..2=[15,5,2], d=[2,3,14], Delta=5</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">K=[8, 3, 4]</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">514faaea0e747dedd47d4053...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">437b6b957a9a0a0de52cb3ed...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 6</span>
+                <strong>Exp 1e: Algebraic Validation</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 6, Appendix A</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.mul_gate_expansion / ITPoK.AppendixAF17.appendix_a_residuals</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">fg = W(Delta) - (U + V*Delta); ds_0 = (K_2 - 9*Delta) - tau_0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">K=[8,3,4], Delta=5, chi_0=3, target_0=9</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">B_0=4, W(Delta)=15, U+V*Delta=15, fg=0, ds_0=0, accept=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">437b6b957a9a0a0de52cb3ed...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">f688d85bd828fe1f10358801...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 2</span>
+            <h3>Exact Q-to-1 Indeterminacy &amp; Setup Bijection</h3>
+          </div>
+          <p class="narrative">Establishes that neither the pre-join verifier share (Delta, k_j) nor the post-join ephemeral wire K_j uniquely identifies the witness or prover line coefficients. Every candidate pairs with exactly one intercept modulo Q (Lemma 1 and Lemma 3).</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 7</span>
+                <strong>Exp 2a: Pre-Join 17-to-1 Fiber</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 12a, Lemma 1</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.unique_intercept_for_slope / ITPoK.AppendixAF17.appendix_a_17_to_1_pre_join</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">mu_bar = (k_0 - u_bar * Delta) mod 17</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Delta=5, k_0=15, all u_bar in 0..16</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">17/17 unique intercepts match k_0</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">f688d85bd828fe1f10358801...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">e1e9534ee567a2f032a8dc80...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 8</span>
+                <strong>Exp 2b: Post-Join 17-to-1 Fiber</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Lemma 3</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.ManyToOne.post_join_q_to_one / ITPoK.AppendixAF17.appendix_a_17_to_1_post_join</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">mu_tilde = (K_0 - v_tilde * Delta) mod 17</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Delta=5, K_0=8, all v_tilde in 0..16</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">17/17 unique intercepts match K_0</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">e1e9534ee567a2f032a8dc80...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">7d918bc3e82344ccd5d6959e...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 9</span>
+                <strong>Exp 2c: Setup Bijection Round-Trip</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 1, Lemma 1</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.FieldSetup.phiSetup_right_inv</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">Phi_setup^-1(Phi_setup(u,mu,Delta)) = (u,mu,Delta)</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">4 rows of Appendix A share over F_17</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">all_rows_exact=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">7d918bc3e82344ccd5d6959e...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">e071cf9db81b225db8b15b49...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 3</span>
+            <h3>Production Prime Fields Q_1 = 2^130 - 5 and Q_2 = 2^194 - 33</h3>
+          </div>
+          <p class="narrative">Confirms identical split-custody algebra, canonical big-endian serialization, and linear gate preservation across production 130-bit and high-security 194-bit prime fields using multi-gate circuits (g = 3, D = 7).</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 10</span>
+                <strong>Exp 3: F_Q1 (Q1 = 2^130 - 5) End-to-End</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Appendix F, Eq. 1-6</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.ManyToOne.silent_join_identity</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">deal -&gt; prove -&gt; silent join -&gt; fg=0, ds=0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">D=7, g=3, w=17B</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">E6SHP1=246B, E6SHV1=144B, Pi_1S=378B, fg=0, ds_0=0, accept=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">e071cf9db81b225db8b15b49...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">b439a6753797359ec1ac2512...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 11</span>
+                <strong>Exp 3: F_Q2 (Q2 = 2^194 - 33) End-to-End</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Appendix F, Eq. 1-6</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv / ITPoK.ManyToOne.silent_join_identity</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">deal -&gt; prove -&gt; silent join -&gt; fg=0, ds=0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">D=7, g=3, w=25B</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">E6SHP1=358B, E6SHV1=208B, Pi_1S=450B, fg=0, ds_0=0, accept=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">b439a6753797359ec1ac2512...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">213be8ac21b7f3ed546a70cc...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 19</span>
+                <strong>Exp 3c: Linear Gate Preservation</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 5 (linearity)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.ManyToOne.linear_add_preserves_join / ITPoK.ManyToOne.linear_scale_preserves_join</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">K_a+K_b=(mu_a+mu_b)+(v_a+v_b)*Delta; c*K_a=c*mu_a+(c*v_a)*Delta</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Delta=5, mu_a=4, v_a=11, mu_b=2, v_b=7, c=6 mod 17</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">add_ok=true, scale_ok=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">fe7edd31325456df3a064836...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">d98961c51fada05eed49042f...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 4</span>
+            <h3>Burn-Before-Validate Ledger Durability &amp; Replay Refusal</h3>
+          </div>
+          <p class="narrative">Confirms append-only SHA-256 hash-chained durability: STATE_BURNED is committed and fsynced strictly before opening sh_V.bin; STATE_RETIRED follows cleanup and secure erasure; any replay aborts with opened_delta = false and circuit_checked = false.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 12</span>
+                <strong>Exp 4: Burn-Before-Validate</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Algorithm 3, Lifecycle</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (single-use premise)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">STATE_BURNED + fsync -&gt; open sh_V -&gt; ACCEPT -&gt; STATE_RETIRED + wipe; replay aborted</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">nonce=9001, Q1=2^130-5</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">run1=(accept:true,opened:true), wiped:true, run2=(accept:false,opened:false,checked:false)</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">213be8ac21b7f3ed546a70cc...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">903f362efdac57e5023314ce...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 13</span>
+                <strong>Exp 4b: Ledger Chain Replay</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Algorithm 3, Durability</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (replay prevention)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">replay(0^64 -&gt; seq 0 STATE_BURNED -&gt; seq 1 STATE_RETIRED)</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">nonce-journal.ndjson (2 entries)</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">entries=2, tip=695f56bc78b1fcab..., burned_before_retired=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">903f362efdac57e5023314ce...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">5acb9fb648046edcf8a47d76...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 5</span>
+            <h3>Hard Split-Custody Containers &amp; Canonical &lt; Q Decoding</h3>
+          </div>
+          <p class="narrative">Enforces physical and syntactic separation between E6SHP1 and E6SHV1 containers via magic headers, strict byte lengths, ERR_CUSTODY cross-open refusal, and canonical field decoding rejecting representatives &gt;= Q.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 14</span>
+                <strong>Exp 5: Custody Separation</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Appendix B (E6SHP1 / E6SHV1)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_right_inv (role-separated share tuples)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">decode_P(E6SHV1) = ERR_CUSTODY; decode_V(E6SHP1) = ERR_CUSTODY</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">swapped E6SHP1 and E6SHV1 containers</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">P_err=ERR_CUSTODY, V_err=ERR_CUSTODY</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">5acb9fb648046edcf8a47d76...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">09ef5c28bdaef0b6338c88cc...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 15</span>
+                <strong>Exp 5b: Canonical &lt; Q Decoding</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Appendix B (E6SHV1)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.FieldSetup.phiSetup_left_inv (canonical field representatives)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">decode_V(Delta = Q_1) = NonCanonical</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">17-byte Delta overwritten with exact modulus Q_1 = 2^130-5</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">rejected_non_canonical=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">09ef5c28bdaef0b6338c88cc...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">6520a829ede3b0b8d7e4b4d8...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 6</span>
+            <h3>Cheating-Prover Rejection, Quadratic Soundness &amp; Tightness</h3>
+          </div>
+          <p class="narrative">Validates that invalid multiplication wires produce nonzero algebraic residuals, confirms empirical cheating probability over F_17 stays strictly within kappa_17 = 3/17 - 2/289 = 49/289, and exhibits the exact two-root tightness witness.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 16</span>
+                <strong>Exp 6a: Cheating Prover Reject</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 2, Eq. 6</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.QuadraticSoundness.quadratic_at_most_two_roots</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">corrupted wire v_2=8 (true 9) yields nonzero residual</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">v_bad=[11,7,8] on w_2=w_0*w_1</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">fg=10, ds_0=12, accept=false</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">6520a829ede3b0b8d7e4b4d8...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">53798215ea7557ae1eec394e...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 17</span>
+                <strong>Exp 6b: F_17 Soundness Sweep</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 2, Eq. 13</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.QuadraticSoundness.kappa_formula_exact / ITPoK.QuadraticSoundness.kappa_17_exact</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">1/Q + (1 - 1/Q)*(2/Q) = 3/Q - 2/Q^2 = 49/289</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">289 (Delta, chi_0) pairs in F_17^2</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">worst_hits=33/289=0.114187 &lt;= kappa_17=0.169550</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">53798215ea7557ae1eec394e...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">92adfb2f12e67c81e09d0ca9...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 18</span>
+                <strong>Exp 6c: Minimax Tightness Witness</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 2 (tightness)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.QuadraticSoundness.minimax_tightness_witness</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">F(Delta) = chi_0 * Delta * (Delta - 1) = 0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">chi_0=7 over F_17, sweep Delta in 0..16</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">roots=[0, 1], exact_two_roots=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">92adfb2f12e67c81e09d0ca9...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">fe7edd31325456df3a064836...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 7</span>
+            <h3>Witness-Free One-Shot Simulation &amp; Derive_chi Determinism</h3>
+          </div>
+          <p class="narrative">Demonstrates Algorithm 4 (Theorem 1): an accepting Q_1 proof envelope is synthesized exclusively from (sh_V, sid, nonce) with zero witness input, and Derive_chi yields deterministic weights independent of Delta, u_*, and mu_*.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 20</span>
+                <strong>Exp 7: Witness-Free Simulator</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 1, Algorithm 4</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.psi1S_left_inv / ITPoK.OneShotZK.simulator_always_accepts</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">U = W(Delta) - V*Delta; tau = K_z - target*Delta =&gt; fg=0, ds=0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Q_1=2^130-5, ZERO witness supplied</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">Pi_1S=378B, fg=0, ds_0=0, accept=true</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">d98961c51fada05eed49042f...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">99b1d79f1aa72c233f7056e3...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 21</span>
+                <strong>Exp 7b: Derive_chi Determinism</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Eq. 3 (Derive_chi)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.psi1S_left_inv (chi independent of u_*, mu_*, Delta)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">SHA-256(&#x27;E6CHI\x01&#x27; || sid || nonce || cid || stmt || d || i || c) &lt; Q_1</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">Q_1 multi-gate circuit (g=3)</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">deterministic=true, weights=3, chi_0=0x02da0d3966ad86e4ab0b09de34d359b13c</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">99b1d79f1aa72c233f7056e3...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">519cf245de3847ee54d806bd...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+        <section class="card avoid-break">
+          <div class="card-head">
+            <span class="stage-pill">Exp 8</span>
+            <h3>Exhaustive Small-Field View-Law Audits (F_5 &amp; F_17)</h3>
+          </div>
+          <p class="narrative">Computes exact joint distributions across every share tuple, proving L1 = 0 and I(W; view | X) = 0.000000000000 bits with free blinding, while the fixed-blinder negative control leaks I = 0.480000 bits.</p>
+          
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 22</span>
+                <strong>Exp 8a: F_5 Honest View Law</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 1 (I=0)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.psi1S_right_inv</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">L1 count distance = 0, I(W; view | X) = 0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">625 shares/witness on w(w-1)=0</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">L1=0, I=0.000000000000 bits, shared=625</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">519cf245de3847ee54d806bd...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">a6f9d566c105d3b411d8310f...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 23</span>
+                <strong>Exp 8b: F_5 Fixed-Blinder Control</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 1 (blinder load-bearing)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.psi1S_left_inv (free blinder required)</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">fixed u_*=mu_*=0 exhibits strictly positive leakage</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">25 shares/witness on w(w-1)=0</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">L1=24, I=0.480000 bits, shared=13</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">a6f9d566c105d3b411d8310f...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">6b4c12e68db8234c2610482a...</span>
+                </div>
+              </div>
+            </div>
+            <div class="substep">
+              <div class="substep-head">
+                <span class="mono step-tag">STEP 24</span>
+                <strong>Exp 8c: F_17 View Law</strong>
+                <span class="badge pass">PASS</span>
+              </div>
+              <div class="kv-grid">
+                <div><span class="lbl">Paper Ref</span><br>Theorem 1 (I=0)</div>
+                <div><span class="lbl">Lean 4 Proof</span><br><span class="mono small">ITPoK.OneShotZK.psi1S_right_inv</span></div>
+                <div class="span2"><span class="lbl">Formula / Check</span><br><span class="mono small">L1 count distance = 0, I(W; view | X) = 0</span></div>
+                <div><span class="lbl">Inputs</span><br><span class="mono small">4913 tuples/witness on w_0^2=9</span></div>
+                <div><span class="lbl">Observed Output</span><br><span class="mono small">L1=0, I=0.000000000000 bits, shared=289</span></div>
+                <div class="span2 hash-line">
+                  <span class="lbl">prev:</span> <span class="mono xs">6b4c12e68db8234c2610482a...</span>
+                  &nbsp;&rarr;&nbsp;
+                  <span class="lbl">entry:</span> <span class="mono xs">811da8dd21b0c9439cc1d9af...</span>
+                </div>
+              </div>
+            </div>
+        </section>
+
+<!-- CHARTS PAGE -->
+<div class="page-break"></div>
+<h2>Quantitative Empirical &amp; Structural Metrics</h2>
+<div class="chart-wrap">
+<svg viewBox="0 0 760 220" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="View-law mutual information comparison">
+  <rect x="0" y="0" width="760" height="220" rx="10" fill="#f6f9ff" stroke="#d2e3fc" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#174ea6">Exhaustive View-Law Leakage: I(W; sh_V, tau_tr | X) in bits</text>
+  <line x1="250" y1="54" x2="250" y2="180" stroke="#3c5fa8" stroke-width="1.2"/>
+  <line x1="250" y1="180" x2="720" y2="180" stroke="#3c5fa8" stroke-width="1.2"/>
+
+  <text x="238" y="84" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">F_5 Honest (625 shares)</text>
+  <rect x="252" y="68" width="4" height="24" rx="2" fill="#155ab4"/>
+  <text x="266" y="84" font-family="IBM Plex Mono, monospace" font-size="11" fill="#174ea6">0.000000 bits  (L1 = 0, shared = 625/625)</text>
+
+  <text x="238" y="124" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">F_17 Honest (4,913 tuples)</text>
+  <rect x="252" y="108" width="4" height="24" rx="2" fill="#155ab4"/>
+  <text x="266" y="124" font-family="IBM Plex Mono, monospace" font-size="11" fill="#174ea6">0.000000 bits  (L1 = 0, shared = 289/289)</text>
+
+  <text x="238" y="164" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#7a1f3d">F_5 Fixed-Blinder Control</text>
+  <rect x="252" y="148" width="320" height="24" rx="4" fill="#7a1f3d"/>
+  <text x="582" y="164" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#7a1f3d">0.480000 bits (L1 = 24)</text>
+
+  <text x="250" y="200" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.00</text>
+  <text x="410" y="200" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.24</text>
+  <text x="570" y="200" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.48</text>
+  <text x="690" y="200" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.60 bits</text>
+</svg>
+</div>
+<div class="chart-wrap">
+<svg viewBox="0 0 760 190" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F_17 quadratic soundness comparison">
+  <rect x="0" y="0" width="760" height="190" rx="10" fill="#f6f9ff" stroke="#d2e3fc" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#174ea6">F_17 Quadratic Soundness Sweep (289 (Delta, chi_0) Pairs)</text>
+  <line x1="250" y1="54" x2="250" y2="152" stroke="#3c5fa8" stroke-width="1.2"/>
+  <line x1="250" y1="152" x2="720" y2="152" stroke="#3c5fa8" stroke-width="1.2"/>
+
+  <text x="238" y="88" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">Empirical Worst-Case Hits</text>
+  <rect x="252" y="72" width="230" height="24" rx="4" fill="#155ab4"/>
+  <text x="492" y="88" font-family="IBM Plex Mono, monospace" font-size="11" fill="#174ea6">33 / 289 = 0.114187</text>
+
+  <text x="238" y="130" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">Theorem 2 Bound kappa_17</text>
+  <rect x="252" y="114" width="342" height="24" rx="4" fill="#e8f0fe" stroke="#174ea6" stroke-width="1.5"/>
+  <text x="604" y="130" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#174ea6">49 / 289 = 0.169550</text>
+
+  <text x="250" y="172" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.00</text>
+  <text x="451" y="172" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.10</text>
+  <text x="653" y="172" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0.20</text>
+</svg>
+</div>
+<div class="chart-wrap">
+<svg viewBox="0 0 760 210" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Container and envelope byte footprints">
+  <rect x="0" y="0" width="760" height="210" rx="10" fill="#f6f9ff" stroke="#d2e3fc" stroke-width="1.2"/>
+  <text x="24" y="30" font-family="IBM Plex Sans, sans-serif" font-size="13" font-weight="700" fill="#174ea6">Split-Custody Container &amp; Envelope Byte Sizes (Multi-Gate Demo: D = 7, g = 3)</text>
+  <line x1="160" y1="54" x2="160" y2="170" stroke="#3c5fa8" stroke-width="1.2"/>
+  <line x1="160" y1="170" x2="720" y2="170" stroke="#3c5fa8" stroke-width="1.2"/>
+
+  <text x="148" y="84" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">E6SHP1 (sh_P)</text>
+  <rect x="162" y="64" width="221" height="14" rx="3" fill="#174ea6"/>
+  <text x="390" y="75" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#174ea6">Q_1: 246 B</text>
+  <rect x="162" y="81" width="322" height="14" rx="3" fill="#3c5fa8"/>
+  <text x="491" y="92" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">Q_2: 358 B</text>
+
+  <text x="148" y="122" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">E6SHV1 (sh_V)</text>
+  <rect x="162" y="102" width="130" height="14" rx="3" fill="#174ea6"/>
+  <text x="299" y="113" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#174ea6">Q_1: 144 B</text>
+  <rect x="162" y="119" width="187" height="14" rx="3" fill="#3c5fa8"/>
+  <text x="356" y="130" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">Q_2: 208 B</text>
+
+  <text x="148" y="160" text-anchor="end" font-family="IBM Plex Sans, sans-serif" font-size="11.5" font-weight="600" fill="#174ea6">Pi_1S Envelope</text>
+  <rect x="162" y="140" width="340" height="14" rx="3" fill="#174ea6"/>
+  <text x="509" y="151" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#174ea6">Q_1: 378 B</text>
+  <rect x="162" y="157" width="405" height="14" rx="3" fill="#3c5fa8"/>
+  <text x="574" y="168" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">Q_2: 450 B</text>
+
+  <text x="160" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">0 B</text>
+  <text x="340" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">200 B</text>
+  <text x="520" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">400 B</text>
+  <text x="688" y="190" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#3c5fa8">500 B</text>
+</svg>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Public Binary Integrity Binding (SHA256SUMS.txt)</h3></div>
+  <table>
+    <tr><th style="width:28%;">Binary Path</th><th>SHA-256 Digest</th></tr>
+    <tr>
+          <td class="mono"><strong>bin/itpok-deal</strong></td>
+          <td class="mono small">8f56b5f3edb6f4933bdbea3bb078ac7b791397b9ce977e53eabb3999024d736a</td>
+        </tr>
+<tr>
+          <td class="mono"><strong>bin/itpok-lab</strong></td>
+          <td class="mono small">b68f7cd12cdde106663da0532b0d5b0e4bba0bf6b7b8624c94e525ea64557a89</td>
+        </tr>
+<tr>
+          <td class="mono"><strong>bin/itpok-prove</strong></td>
+          <td class="mono small">0fba34d0b5854f692616cc367c00365bfd44f58b8e41906122b7147b62efdbc3</td>
+        </tr>
+<tr>
+          <td class="mono"><strong>bin/itpok-simulate</strong></td>
+          <td class="mono small">a047115fc323e5eb2d9172d5688284034214c3402cb158de92a24acacf336bb5</td>
+        </tr>
+<tr>
+          <td class="mono"><strong>bin/itpok-verify</strong></td>
+          <td class="mono small">abf9309ce29f09b66324b88e16b0e3f2cbac39fdf12e50f07119aaf3b0dd1f13</td>
+        </tr>
+<tr>
+          <td class="mono"><strong>bin/itpok-view-law</strong></td>
+          <td class="mono small">a0dd7570c5c5d0dd7b83a775a16e89282992001d9da34771cd5ff98474dae1fa</td>
+        </tr>
+  </table>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Independent Reproduction Procedure</h3></div>
+  <div class="meta-box mono small">
+    shasum -a 256 -c SHA256SUMS.txt<br>
+    ./bin/itpok-lab --evidence-dir ./evidence<br>
+    python3 ./generate-report.py --evidence-dir ./evidence
+  </div>
+</div>
+
+</body>
+</html>

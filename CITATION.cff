@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use these papers, Lean 4 formalization, or lab artifacts, please cite them as below."
+title: "Quantum Immunity of Information-Theoretic Proofs of Knowledge"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Lin
+  - family-names: Rosario
+    given-names: Frank Dylan
+  - family-names: Lipscomb
+    given-names: Dawn
+  - family-names: Sulea
+    given-names: Octavia
+  - family-names: Perez
+    given-names: Francisco
+  - family-names: Root
+    given-names: Lucas
+  - family-names: Calixto
+    given-names: Maxwell
+  - family-names: Bloodgood
+    given-names: Robert III
+affiliation: "Team ENI6MA / Rosario Cybernetics"
+date-released: "2026-12-28"
+version: "1.0.0"
+license: MIT
+keywords:
+  - "information-theoretic proofs of knowledge"
+  - "quantum immunity"
+  - "split-custody"
+  - "Shannon perfect secrecy"
+  - "Holevo bound"
+  - "Helstrom bound"
+  - "Lean 4"
+  - "reproducible artifact"

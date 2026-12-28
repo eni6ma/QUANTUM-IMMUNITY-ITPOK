@@ -1,0 +1,1035 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+  10.5pt,
+  letterpaper]{article}
+\usepackage{xcolor}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{itpokblue}{HTML}{174EA6}
+\definecolor{itpokaccent}{HTML}{155AB4}
+\definecolor{itpokgray}{HTML}{4A5B7A}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=itpokblue,
+  urlcolor=itpokaccent,
+  citecolor=itpokblue,
+  breaklinks=true,
+  pdftitle={Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge},
+  pdfauthor={Team ENI6MA / Rosario Cybernetics},
+  pdfsubject={Companion Monograph: Shannon Theory, Quantum Post-Processing Bounds, Lean 4 Proofs, and Reproducible Binary Verification},
+  pdfkeywords={ITPoK, Quantum Immunity, Shannon Perfect Secrecy, Holevo Bound, Helstrom Bound, Data Processing Inequality, Lean 4}
+}
+
+% Balanced paragraph & heading spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\clubpenalty=150
+\widowpenalty=150
+\displaywidowpenalty=150
+\tolerance=1600
+\hbadness=2000
+
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{itpokgray}{Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge}}
+\fancyhead[R]{\small\textcolor{itpokgray}{ENI6MA / Rosario Cybernetics}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% macOS XeLaTeX Unicode-friendly typography matching the master pre-print
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Georgia}
+\setsansfont{Helvetica Neue}
+\setmonofont{Menlo}[Scale=0.86]
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge},
+  pdfauthor={Dr.~Lin Wang; Frank Dylan Rosario; Dr.~Dawn Lipscomb; Dr.~Octavia Sulea; Dr.~Francisco Perez; Dr.~Lucas Root; Maxwell Calixto; Robert Bloodgood III},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Achieving Quantum Immunity Through Information-Theoretic Proofs
+of Knowledge}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{% add subtitle to \maketitle
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\subtitle{A Companion Monograph Grounded in Shannon Theory,
+Post-Processing Bounds, Finite-Field Geometry, Machine-Checked Lean 4
+Proofs, and Reproducible Binary Verification}
+\author{Dr.~Lin Wang \and Frank Dylan Rosario \and Dr.~Dawn
+Lipscomb \and Dr.~Octavia Sulea \and Dr.~Francisco Perez \and Dr.~Lucas
+Root \and Maxwell Calixto \and Robert Bloodgood III}
+\date{December 2026 \textbackslash{} \vspace{0.4em} \{\small Team:
+ENI6MA / Rosario Cybernetics\}}
+
+\begin{document}
+\maketitle
+
+\tableofcontents
+\vspace{1em}
+
+\subsection{Abstract}\label{abstract}
+
+This companion white paper presents a step-by-step formal and conceptual
+derivation of how one-shot split-custody Information-Theoretic Proofs of
+Knowledge (ITPoK) achieve quantum immunity across both witness
+confidentiality and proof soundness. Rather than substituting one
+conjectured hard computational problem for another, the construction
+rests on classical information theory and elementary finite-field
+algebra. Starting from Claude Shannon's theorem on perfect secrecy
+(1949), each phase of the protocol is derived in sequence: affine
+split-custody provisioning over a prime field \(\mathbb{F}_Q\),
+one-time-pad wire masking, deterministic challenge binding, triangular
+closing blinding, silent wire joining without witness reconstruction,
+finite-field quadratic root counting, and durable burn-before-validate
+single-use enforcement.
+
+Confidentiality against unbounded quantum adversaries follows by
+composing three foundational results: exact conditional uniformity and
+\(Q\)-to-\(1\) fiber indeterminacy (yielding mutual information
+\(I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0\)), the quantum
+Data Processing Inequality for completely positive trace-preserving
+(CPTP) maps, and Helstrom trace-distance indistinguishability combined
+with Holevo's bound. Soundness follows independently from the
+Fundamental Theorem of Algebra over \(\mathbb{F}_Q\), which restricts
+any nonzero quadratic residual polynomial to at most two distinct roots
+and yields the exact minimax bound
+\(\kappa_Q = \frac{3}{Q} - \frac{2}{Q^2}\). Complete reproduction
+instructions linking every claim to the machine-checked Lean 4.37.1
+formalization and the stripped public binary lab with its 24-step
+hash-chained evidence bundle appear in Appendices A through C.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Foundations: Two Distinct Pillars of Quantum
+Immunity}\label{foundations-two-distinct-pillars-of-quantum-immunity}
+
+Modern cryptographic proofs must protect two orthogonal security
+properties against an adversary equipped with an arbitrary quantum
+computer:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Witness Confidentiality (Zero Knowledge / Hiding):} Even with
+  unbounded quantum computation, unlimited memory, and full access to
+  the verifier share \(\mathsf{sh}_V = (\Delta, k)\) plus the entire
+  public proof envelope \(\Pi_{\mathrm{1S}}\), the adversary gains zero
+  additional information about the private witness \(W\) beyond what the
+  public statement \(X\) already implies.
+\item
+  \textbf{Proof Soundness (Forgery Resistance):} Even with unbounded
+  quantum computation, a cheating prover who lacks a valid satisfying
+  witness \(W\) can persuade the verifier to output \texttt{ACCEPT} only
+  with probability bounded by \(\kappa_Q = \frac{3}{Q} - \frac{2}{Q^2}\)
+  over a hidden verifier evaluation scalar \(\Delta \in \mathbb{F}_Q\).
+\end{enumerate}
+
+Conventional public-key systems couple both properties to conjectured
+computational hardness: integer factoring, discrete logarithms on
+elliptic curves, or noisy linear systems over Euclidean lattices.
+Quantum immunity in ITPoK separates both properties into exact
+mathematical invariants that hold purely by probability distribution and
+polynomial geometry.
+
+\begin{itemize}
+\tightlist
+\item
+  Confidentiality is a consequence of \textbf{bijective masking and
+  Shannon equivocation} over \(\mathbb{F}_Q\).
+\item
+  Soundness is a consequence of \textbf{finite-field polynomial root
+  counting} over \(\mathbb{F}_Q\).
+\item
+  Lifecycle durability is a consequence of \textbf{strict single-use
+  enforcement} via a burn-before-validate append-only ledger.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Step 1: Shannon's Perfect Secrecy and Exact Equivocation
+(1949)}\label{step-1-shannons-perfect-secrecy-and-exact-equivocation-1949}
+
+In \emph{Communication Theory of Secrecy Systems} (1949), Claude Shannon
+defined a cryptosystem to possess \textbf{perfect secrecy} when the
+posterior distribution of the plaintext message \(M\) given the observed
+ciphertext \(C\) equals the prior distribution of \(M\):
+
+\[
+\Pr[M = m \mid C = c] = \Pr[M = m] \qquad \text{for all } m, c \text{ with } \Pr[C = c] > 0.
+\]
+
+Equivalently, in terms of Shannon entropy \(H(\cdot)\) and mutual
+information \(I(\cdot ; \cdot)\):
+
+\[
+H(M \mid C) = H(M) \iff I(M; C) = H(M) - H(M \mid C) = 0.
+\]
+
+Shannon proved three necessary structural conditions for perfect
+secrecy:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Key-Space Lower Bound:} The entropy of the secret key material
+  must equal or exceed the entropy of the protected message
+  (\(|\mathcal{K}| \ge |\mathcal{M}|\)).
+\item
+  \textbf{Uniformity:} Every valid message maps onto every observed
+  ciphertext with equal probability under the uniform key distribution.
+\item
+  \textbf{Single-Use Discipline:} Each fresh independent secret mask
+  protects exactly one message; reusing a mask destroys statistical
+  independence and creates observable differences between plaintexts.
+\end{enumerate}
+
+In a prime field \(\mathbb{F}_Q\), the additive one-time pad
+\(d = (v - u) \bmod Q\) realizes Shannon's conditions with exact
+equality. For any fixed message \(v \in \mathbb{F}_Q\), the map
+\(u \mapsto (v - u) \bmod Q\) is a bijection on \(\mathbb{F}_Q\). When
+\(u\) is drawn uniformly from \(\mathbb{F}_Q\), the masked offset \(d\)
+is uniformly distributed on \(\mathbb{F}_Q\) regardless of \(v\).
+
+ITPoK applies this exact mechanism at \textbf{every single wire} of the
+arithmetic circuit and reinforces it with an affine residue share whose
+missing degrees of freedom preserve exact \(Q\)-to-\(1\) equivocation
+before and after joining.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{\texorpdfstring{3. Step 2: Split-Custody Affine Setup and
+Exact \(Q\)-to-\(1\)
+Ambiguity}{3. Step 2: Split-Custody Affine Setup and Exact Q-to-1 Ambiguity}}\label{step-2-split-custody-affine-setup-and-exact-q-to-1-ambiguity}
+
+During single-use provisioning (Algorithm 1), the dealer samples
+independent uniform scalars \(\Delta \in \mathbb{F}_Q\),
+\(u = (u_0, \dots, u_{D-1}) \in \mathbb{F}_Q^D\), and
+\(\mu = (\mu_0, \dots, \mu_{D-1}) \in \mathbb{F}_Q^D\), where
+\(D = n_{\mathrm{in}} + g + 1\) counts all \(n_{\mathrm{in}}\) private
+inputs, all \(g\) multiplication-gate outputs, and one reserved closing
+blinding row \(* = D - 1\).
+
+For every row \(j \in \{0, \dots, D - 1\}\), the setup map evaluates the
+affine line \(L_j(X) = \mu_j + u_j X\) at the verifier's hidden point
+\(\Delta\):
+
+\[
+k_j = (\mu_j + u_j \cdot \Delta) \bmod Q. \tag{Eq. 1}
+\]
+
+Custody is physically and syntactically split into two mutually
+incompatible binary containers:
+
+\begin{itemize}
+\tightlist
+\item
+  The \textbf{Prover Share Container} (\(\mathcal{C}_P\), tag
+  \texttt{E6SHP1}, length \(8 + 2Dw\) bytes) stores \((u, \mu)\).
+\item
+  The \textbf{Verifier Share Container} (\(\mathcal{C}_V\), tag
+  \texttt{E6SHV1}, length \(8 + (1 + D)w\) bytes) stores
+  \((\Delta, k)\).
+\end{itemize}
+
+The setup transformation
+\(\Phi_{\mathrm{setup}}(u_j, \mu_j, \Delta) = (k_j, u_j, \Delta)\) is an
+exact bijection over \(\mathbb{F}_Q^3\) with explicit inverse:
+
+\[
+\Phi_{\mathrm{setup}}^{-1}(k_j, u_j, \Delta) = \bigl(u_j,\; (k_j - u_j \cdot \Delta) \bmod Q,\; \Delta\bigr). \tag{Eq. 12a}
+\]
+
+This algebraic structure establishes \textbf{Lemma 1 (Exact
+\(Q\)-to-\(1\) Fiber)}: given the verifier's complete observation
+\((\Delta, k_j)\) on row \(j\), \textbf{every} candidate slope
+\(\bar{u}_j \in \mathbb{F}_Q\) pairs with exactly one valid intercept
+\(\bar{\mu}_j = (k_j - \bar{u}_j \cdot \Delta) \bmod Q\) satisfying Eq.
+1. Across all \(D\) rows, the fiber of consistent prover secrets has
+exact cardinality \(Q^D\):
+
+\[
+\Pr\bigl[u = \bar{u} \mid \mathsf{sh}_V = (\Delta, k)\bigr] = Q^{-D} \qquad \text{for every } \bar{u} \in \mathbb{F}_Q^D.
+\]
+
+From a Shannon perspective, the equivocation \(H(u \mid \mathsf{sh}_V)\)
+equals the full unconditional entropy \(H(u) = D \log_2 Q\) bits. The
+verifier holds zero uniquely determined slopes, zero uniquely determined
+intercepts, and zero classical public key whose inversion could recover
+the prover's state.
+
+In the Lean 4 formalization, this step is machine-checked without
+\texttt{sorry} by \texttt{ITPoK.FieldSetup.phiSetup\_left\_inv},
+\texttt{ITPoK.FieldSetup.phiSetup\_right\_inv}, and
+\texttt{ITPoK.FieldSetup.unique\_intercept\_for\_slope}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Step 3: Wire Masking, Silent Joining, and
+Witness-Reconstruction
+Avoidance}\label{step-3-wire-masking-silent-joining-and-witness-reconstruction-avoidance}
+
+When proving a valid witness \(W \in \mathbb{F}_Q^{n_{\mathrm{in}}}\),
+the signing circuit evaluates all direct circuit wires
+\(v_0, \dots, v_{D-2}\) and encodes each direct wire using a fresh slope
+\(u_j\):
+
+\[
+d_j = (v_j - u_j) \bmod Q, \qquad j = 0, \dots, D - 2. \tag{Eq. 2}
+\]
+
+The Offset Frame \(d\) travels inside the Unidirectional Proof Envelope
+(\(\Pi_{\mathrm{1S}}\)) alongside the \(223\)-byte context header. Zero
+raw witness bytes, zero slopes \(u_j\), zero intercepts \(\mu_j\), and
+zero verifier scalars \(\Delta\) appear on the channel.
+
+Upon receiving \(\Pi_{\mathrm{1S}}\), the validator derives challenge
+weights \(\chi_0, \dots, \chi_{g-1} \in \mathbb{F}_Q\) strictly from
+public bindings and the Offset Frame \(d\) via domain-separated SHA-256
+with bitmask-and-reject filtering strictly below \(Q\):
+
+\[
+H_{i, c} = \operatorname{SHA256}\bigl(\text{"E6CHI\textbackslash x01"} \parallel \mathrm{sid} \parallel \mathrm{BE}_{16}(\mathrm{nonce}) \parallel \mathrm{circuit\_id} \parallel \mathrm{stmt\_bind} \parallel \mathrm{BE}_w(d) \parallel \mathrm{BE}_4(i) \parallel \mathrm{BE}_4(c)\bigr). \tag{Eq. 3}
+\]
+
+The validator then performs \textbf{silent wire joining} inside
+ephemeral RAM:
+
+\[
+K_j^{\mathrm{dir}} = (k_j + d_j \cdot \Delta) \bmod Q = \bigl((\mu_j + u_j \cdot \Delta) + (v_j - u_j) \cdot \Delta\bigr) \bmod Q = (\mu_j + v_j \cdot \Delta) \bmod Q. \tag{Eq. 5}
+\]
+
+The random slope term \(u_j \cdot \Delta\) cancels identically, leaving
+an authenticated affine representation \(K_j^{\mathrm{dir}}\) of wire
+\(v_j\) masked by the prover's unknown intercept \(\mu_j\).
+
+\textbf{Lemma 3 (Post-Join \(Q\)-to-\(1\) Indeterminacy)} guarantees
+that even inside live validator RAM after joining,
+\(K_j^{\mathrm{dir}}\) preserves exact \(Q\)-to-\(1\) ambiguity over the
+underlying witness wire \(v_j\): for every candidate wire value
+\(\tilde{v}_j \in \mathbb{F}_Q\), there exists a unique intercept
+\(\tilde{\mu}_j = (K_j^{\mathrm{dir}} - \tilde{v}_j \cdot \Delta) \bmod Q\)
+reproducing the exact same \(K_j^{\mathrm{dir}}\). Consequently,
+verification separates two operations that conventional descriptions
+conflate:
+
+\begin{itemize}
+\tightlist
+\item
+  Validating the algebraic consistency of the computation.
+\item
+  Recovering the underlying witness values.
+\end{itemize}
+
+Linear gates preserve this representation identically:
+
+\[
+K_a + K_b = (\mu_a + \mu_b) + (v_a + v_b)\Delta, \qquad c \cdot K_a = (c\mu_a) + (cv_a)\Delta \pmod Q.
+\]
+
+In Lean 4, these identities are machine-checked by
+\texttt{ITPoK.ManyToOne.offset\_bijection\_left},
+\texttt{ITPoK.ManyToOne.silent\_join\_identity},
+\texttt{ITPoK.ManyToOne.post\_join\_q\_to\_one},
+\texttt{ITPoK.ManyToOne.linear\_add\_preserves\_join}, and
+\texttt{ITPoK.ManyToOne.linear\_scale\_preserves\_join}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Step 4: Triangular Closing Blinding and Unconditional
+Zero Knowledge (Theorem
+1)}\label{step-4-triangular-closing-blinding-and-unconditional-zero-knowledge-theorem-1}
+
+Multiplication gates require quadratic consistency checks over joined
+representations. For each multiplication gate \(i\) on wires
+\((a_i, b_i, c_i)\), the prover computes the mask-product and cross-term
+coefficients:
+
+\[
+A_{0,i} = (\mu_{a_i}\mu_{b_i}) \bmod Q, \qquad A_{1,i} = (v_{a_i}\mu_{b_i} + v_{b_i}\mu_{a_i} - \mu_{c_i}) \bmod Q.
+\]
+
+Using the reserved blinding row \(* = D - 1\) (holding independent
+uniform elements \(u_*, \mu_* \in \mathbb{F}_Q\)), the prover aggregates
+all \(g\) gates under weights \(\chi_i\) into the closing scalars
+\((U, V)\) and output closing masks \(\tau_\ell\):
+
+\[
+U = \Bigl(\mu_* + \sum_{i=0}^{g-1} \chi_i A_{0,i}\Bigr) \bmod Q, \qquad V = \Bigl(u_* + \sum_{i=0}^{g-1} \chi_i A_{1,i}\Bigr) \bmod Q, \qquad \tau_\ell = \mu_{z_\ell} \bmod Q. \tag{Eq. 4}
+\]
+
+For fixed direct offsets \(d\) and challenge weights \(\chi\), the
+closing map \(\Psi_w^{\mathrm{1S}}(u_*, \mu_*, \mu_z) = (U, V, \tau)\)
+is a \textbf{triangular bijection} with explicit inverse:
+
+\[
+(\Psi_w^{\mathrm{1S}})^{-1}(U, V, \tau) = \Bigl(V - \sum_{i=0}^{g-1} \chi_i A_{1,i},\;\; U - \sum_{i=0}^{g-1} \chi_i A_{0,i},\;\; \tau\Bigr).
+\]
+
+This bijection delivers \textbf{Theorem 1 (Unconditional One-Shot
+Secrecy)}: because \((u_*, \mu_*)\) are independent uniform elements
+strictly excluded from \texttt{Derive\_chi}, the joint distribution of
+the complete verifier view \((\mathsf{sh}_V, \tau_{\mathrm{tr}})\) is
+\textbf{identically distributed} for every valid witness \(W\)
+satisfying the public statement \(X\). The witness-free simulator
+(Algorithm 4) reproduces this exact distribution by sampling uniform
+\((d, V)\), computing \(W(\Delta) = k_* + \sum_{i=0}^{g-1} \chi_i B_i\),
+and setting:
+
+\[
+U = (W(\Delta) - V \cdot \Delta) \bmod Q, \qquad \tau_\ell = (K_{z_\ell} - \mathrm{target}_\ell \cdot \Delta) \bmod Q.
+\]
+
+Therefore, the mutual information satisfies exact equality:
+
+\[
+I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0.
+\]
+
+Notice that the confidentiality theorem holds \textbf{independently of
+any cryptographic assumption on SHA-256}: even an adversary who predicts
+or inverts \texttt{Derive\_chi} sees uniform \((u_*, \mu_*)\) absorbing
+every witness-dependent cross term in Eq. 4.
+
+In Lean 4, this step is machine-checked by
+\texttt{ITPoK.OneShotZK.psi1S\_left\_inv},
+\texttt{ITPoK.OneShotZK.psi1S\_right\_inv},
+\texttt{ITPoK.OneShotZK.mul\_gate\_expansion}, and
+\texttt{ITPoK.OneShotZK.simulator\_always\_accepts}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Step 5: From Shannon Equality to Quantum
+Immunity}\label{step-5-from-shannon-equality-to-quantum-immunity}
+
+Once \(I(W; T \mid X) = 0\) (where
+\(T = (\mathsf{sh}_V, \tau_{\mathrm{tr}})\) denotes the complete
+verifier-visible state and channel transcript), three foundational
+theorems of classical and quantum information theory immediately lift
+exact secrecy to full immunity against arbitrary quantum adversaries.
+
+\subsubsection{6.1 Quantum Data Processing
+Inequality}\label{quantum-data-processing-inequality}
+
+For any pair of valid witnesses \(W_0, W_1\) satisfying statement \(X\),
+let \(p_0(t) = \Pr[T = t \mid W = W_0]\) and
+\(p_1(t) = \Pr[T = t \mid W = W_1]\). Theorem 1 establishes exact
+distributional equality:
+
+\[
+p_0(t) = p_1(t) \qquad \text{for every } t \in \mathcal{T}.
+\]
+
+Represent any classical transcript \(t\) as a computational-basis state
+\(|t\rangle\langle t|\). The corresponding density matrices seen by a
+quantum adversary are:
+
+\[
+\rho_b = \sum_{t \in \mathcal{T}} p_b(t)\,|t\rangle\langle t|, \qquad b \in \{0, 1\}.
+\]
+
+Because \(p_0(t) = p_1(t)\) identically, \(\rho_0 = \rho_1\). By the
+\textbf{quantum Data Processing Inequality} (monotony of trace distance
+and quantum mutual information under completely positive
+trace-preserving maps), for \textbf{every} CPTP quantum channel
+\(\mathcal{E}\) (including arbitrary fault-tolerant unitary circuits,
+ancilla registers, coherent superpositions, and adaptive measurements):
+
+\[
+I\bigl(W; \mathcal{E}(T) \mid X\bigr) \le I(W; T \mid X) = 0.
+\]
+
+\subsubsection{6.2 Helstrom Trace-Distance Bound
+(1969)}\label{helstrom-trace-distance-bound-1969}
+
+The maximum distinguishing advantage achievable by any quantum
+measurement (POVM) between two density matrices \(\rho_0\) and
+\(\rho_1\) is governed by Helstrom's theorem:
+
+\[
+p_{\mathrm{succ}}^{\max} = \frac{1}{2} + \frac{1}{2} D(\rho_0, \rho_1), \qquad D(\rho_0, \rho_1) = \frac{1}{2}\lVert \rho_0 - \rho_1 \rVert_1.
+\]
+
+Since \(\rho_0 = \rho_1\), the trace distance equals zero identically
+(\(D(\rho_0, \rho_1) = 0\)), fixing the optimal quantum guessing
+probability at exactly:
+
+\[
+p_{\mathrm{succ}}^{\max} = \frac{1}{2}.
+\]
+
+\subsubsection{6.3 Holevo's Bound (1973)}\label{holevos-bound-1973}
+
+If a quantum adversary encodes an ensemble \(\{q_w, \rho_w\}\) of
+transcripts corresponding to candidate witnesses \(w\) and applies any
+measurement yielding classical outcome \(Y\), Holevo's theorem bounds
+the accessible mutual information by the Holevo quantity \(\chi\):
+
+\[
+I(W; Y) \le \chi = S\Bigl(\sum_w q_w \rho_w\Bigr) - \sum_w q_w S(\rho_w),
+\]
+
+where \(S(\rho) = -\operatorname{Tr}(\rho \log_2 \rho)\) is the von
+Neumann entropy. Because every valid witness generates the identical
+state \(\rho_w = \rho\), the average state equals \(\rho\) and every
+conditional entropy term equals \(S(\rho)\), yielding:
+
+\[
+\chi = S(\rho) - S(\rho) = 0 \implies I(W; Y) = 0.
+\]
+
+\subsubsection{6.4 Structural Absence of Shor, Grover, and Simon
+Targets}\label{structural-absence-of-shor-grover-and-simon-targets}
+
+These bounds clarify the exact operational status of standard quantum
+algorithms against ITPoK:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Shor's Algorithm (Period Finding / Hidden Subgroup):} Operates
+  on algebraic structures carrying hidden periodicity (multiplicative
+  order modulo \(N\) or discrete logarithms in cyclic groups). ITPoK
+  contains zero RSA moduli, zero cyclic group generators, and zero
+  elliptic-curve point multiplications; the verifier evaluates only
+  finite-field additions and multiplications over \(\mathbb{F}_Q\).
+\item
+  \textbf{Grover's Algorithm (Unstructured Amplitude Amplification):}
+  Achieves quadratic speedup when searching for a \textbf{unique}
+  preimage matching a verifying predicate. On any single row of
+  \(\mathcal{C}_V\), Lemma 1 yields \(Q\) exact solutions
+  \((\bar{u}_j, \bar{\mu}_j)\) satisfying Eq. 1; across \(D\) rows,
+  \(Q^D\) distinct secrets match the exact same share. Amplifying
+  amplitude over a uniform fiber selects an arbitrary member of the
+  \(Q^D\)-element equivalence class and leaves the adversary with zero
+  information distinguishing the true witness.
+\item
+  \textbf{Harvest-Now-Decrypt-Later (SNDL):} Archiving every public
+  envelope \(\Pi_{\mathrm{1S}}\) yields a permanent record whose mutual
+  information with \(W\) equals zero across unbounded future compute.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Step 6: Quadratic Soundness via Finite-Field Root
+Counting (Theorem
+2)}\label{step-6-quadratic-soundness-via-finite-field-root-counting-theorem-2}
+
+While confidentiality arises from Shannon equivocation,
+\textbf{soundness} arises from finite-field polynomial geometry. For
+each multiplication gate \(i\), expanding
+\(B_i = K_{a_i} K_{b_i} - K_{c_i}\Delta\) yields:
+
+\[
+B_i = A_{0,i} + A_{1,i}\Delta + e_i \Delta^2, \qquad e_i = (v_{a_i} v_{b_i} - v_{c_i}) \bmod Q.
+\]
+
+Aggregating all \(g\) gates with challenge weights \(\chi_i\) yields
+\(W(\Delta) = k_* + \sum_{i=0}^{g-1} \chi_i B_i\). The verifier checks:
+
+\[
+\mathrm{fg} = \bigl(W(\Delta) - (U + V\Delta)\bigr) \bmod Q, \qquad \mathrm{ds}_\ell = \bigl((K_{z_\ell} - \mathrm{target}_\ell \cdot \Delta) - \tau_\ell\bigr) \bmod Q. \tag{Eq. 6}
+\]
+
+When a prover substitutes an invalid witness having at least one nonzero
+gate error \(e_{i^*} \neq 0\), the acceptance condition
+\(\mathrm{fg} = 0\) becomes a quadratic polynomial equation in the
+verifier's hidden scalar \(\Delta \in \mathbb{F}_Q\):
+
+\[
+F(\Delta) = E(\chi)\Delta^2 + B_1 \Delta + B_0 = 0 \pmod Q, \qquad E(\chi) = \sum_{i=0}^{g-1} \chi_i e_i.
+\]
+
+Two elementary facts over any prime field \(\mathbb{F}_Q\) govern the
+probability that \(F(\Delta) = 0\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Hyperplane Cancellation Probability:} Because
+  \(e_{i^*} \neq 0\), for any fixed choice of all other weights
+  \(\chi_{i \neq i^*}\), there exists exactly one canceling weight
+  \(\chi_{i^*}\) setting \(E(\chi) = 0\). Under uniform \(\chi\),
+  \(\Pr[E(\chi) = 0] = \frac{1}{Q}\).
+\item
+  \textbf{At Most Two Roots:} Whenever \(E(\chi) \neq 0\), the nonzero
+  quadratic \(F(\Delta)\) factors as
+  \(( \Delta - r ) \bigl( E(\Delta + r) + B_1 \bigr)\) at any root
+  \(r\). Because \(\mathbb{F}_Q\) has zero nontrivial zero divisors,
+  \(F(\Delta)\) possesses at most \textbf{two distinct roots} in
+  \(\mathbb{F}_Q\), so
+  \(\Pr[F(\Delta) = 0 \mid E(\chi) \neq 0] \le \frac{2}{Q}\).
+\end{enumerate}
+
+Combining both events yields the exact minimax soundness bound (Eq. 13),
+completely independent of circuit size \(g\):
+
+\[
+\kappa_Q = \frac{1}{Q} + \Bigl(1 - \frac{1}{Q}\Bigr)\frac{2}{Q} = \frac{3}{Q} - \frac{2}{Q^2}. \tag{Eq. 13}
+\]
+
+\begin{itemize}
+\tightlist
+\item
+  For \(Q = 17\): \(\kappa_{17} = \frac{49}{289} \approx 0.169550\).
+\item
+  For \(Q_1 = 2^{130} - 5\): \(\kappa_{Q_1} \approx 2^{-128.42}\).
+\item
+  For \(Q_2 = 2^{194} - 33\): \(\kappa_{Q_2} \approx 2^{-192.42}\).
+\end{itemize}
+
+The bound is tight: the polynomial
+\(F(\Delta) = \chi_0 \Delta (\Delta - 1)\) vanishes at the exact two
+distinct roots \(\Delta = 0\) and \(\Delta = 1\) for every nonzero
+\(\chi_0 \in \mathbb{F}_Q\). In Lean 4, this entire argument is
+machine-checked by \texttt{ITPoK.QuadraticSoundness.quad\_sub\_factor},
+\texttt{ITPoK.QuadraticSoundness.quadratic\_at\_most\_two\_roots},
+\texttt{ITPoK.QuadraticSoundness.minimax\_tightness\_witness},
+\texttt{ITPoK.QuadraticSoundness.kappa\_formula\_exact}, and
+\texttt{ITPoK.QuadraticSoundness.kappa\_17\_exact}.
+
+Note the clean separation of cryptographic assumptions: confidentiality
+(\texttt{Theorem\ 1}) holds unconditionally without any hash assumption,
+while non-interactive one-shot soundness relies on \texttt{Derive\_chi}
+behaving as an unpredictable binding challenge over the masked Offset
+Frame \(d\) (with optional three-move interactivity removing even the
+hash model from soundness).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Step 7: Burn-Before-Validate Single-Use
+Enforcement}\label{step-7-burn-before-validate-single-use-enforcement}
+
+Shannon's single-use requirement is strictly load-bearing. If a blinding
+row \((u_*, \mu_*)\) is reused across two distinct messages or
+witnesses, subtracting the two transcripts cancels the mask and exposes
+witness-dependent linear combinations.
+
+Our empirical lab demonstrates this exact boundary quantitatively:
+
+\begin{itemize}
+\tightlist
+\item
+  Over \(\mathbb{F}_5\) with free single-use blinding (\(625\) shares
+  per witness), \(L_1 = 0\) and
+  \(I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0.000000000000\)
+  bits.
+\item
+  Over \(\mathbb{F}_5\) with the blinder fixed (\(u_* = \mu_* = 0\)),
+  the shared tuple count drops from \(625/625\) to \(13/25\), \(L_1\)
+  jumps to \(24\), and mutual information rises to \(0.480000\) bits.
+\end{itemize}
+
+To uphold Shannon's single-use invariant under real-world crashes, power
+loss, and replay attacks, Algorithm 3 enforces a strict durable sequence
+before reading \(\mathsf{sh}_V\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Replay the append-only SHA-256 hash-chained nonce ledger
+  (\texttt{nonce-journal.ndjson}) from genesis \texttt{0\^{}64},
+  validating sequential numbering and every entry digest.
+\item
+  Abort immediately on any previously observed nonce with
+  \texttt{opened\_delta\ =\ false} and
+  \texttt{circuit\_checked\ =\ false}.
+\item
+  Append \texttt{STATE\_BURNED} with \texttt{fsync} on both the ledger
+  file and its parent directory strictly before opening
+  \texttt{sh\_V.bin}.
+\item
+  Open \texttt{E6SHV1} with strict magic, length, and canonical
+  \texttt{\textless{}\ Q} checks (\texttt{ERR\_CUSTODY} on cross-role
+  opens).
+\item
+  Perform silent wire joining, check \texttt{fg\ =\ 0} and every
+  \texttt{ds\_l\ =\ 0}, emit the 1-bit verdict, append
+  \texttt{STATE\_RETIRED}, zeroize live RAM, and overwrite plus unlink
+  \texttt{sh\_V.bin}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Complete Chain of Quantum
+Immunity}\label{complete-chain-of-quantum-immunity}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Layer
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Theory / Mechanism
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Formal Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Lean 4 Verification
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Setup Custody & Affine line evaluation over \(\mathbb{F}_Q\) & Exact
+\(Q\)-to-\(1\) fiber, \(H(u \mid \mathsf{sh}_V) = D \log_2 Q\) &
+\texttt{ITPoK.FieldSetup.unique\_intercept\_for\_slope} \\
+Wire Transport & Additive one-time pad over \(\mathbb{F}_Q\) & Bijective
+masking, zero raw witness bytes &
+\texttt{ITPoK.ManyToOne.offset\_bijection\_left} \\
+Live Verification & Silent joining \(K_j = k_j + d_j \Delta\) &
+Post-join \(Q\)-to-\(1\) witness indeterminacy &
+\texttt{ITPoK.ManyToOne.silent\_join\_identity} \\
+Closing Frame & Triangular bijection \(\Psi_w^{\mathrm{1S}}\) &
+\(I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0\) &
+\texttt{ITPoK.OneShotZK.psi1S\_left\_inv} \\
+Quantum Channel & Data Processing, Helstrom, Holevo &
+\(D(\rho_0, \rho_1) = 0\), \(p_{\mathrm{succ}}^{\max} = 1/2\),
+\(\chi = 0\) & Consequence of \texttt{Theorem\ 1} \\
+Soundness & Quadratic root counting over \(\mathbb{F}_Q\) &
+\(\kappa_Q = \frac{3}{Q} - \frac{2}{Q^2}\) (tight at roots \(0, 1\)) &
+\texttt{ITPoK.QuadraticSoundness.quadratic\_at\_most\_two\_roots} \\
+Lifecycle & Burn-before-validate ledger + wipe & Enforces Shannon
+single-use discipline & Validated by Lab Exp 4 \& 4b \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Appendix A: Lean 4.37.1 Formalization
+Cross-Reference}\label{appendix-a-lean-4.37.1-formalization-cross-reference}
+
+The machine-checked Lean 4 formalization resides in the companion build
+workspace at \texttt{quantum-immunity-lab/lean/}
+(\texttt{leanprover/lean4:v4.37.1}, zero external dependencies, zero
+\texttt{sorry} statements):
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{lean/ITPoK/FieldSetup.lean}: \texttt{CommRing},
+  \texttt{NoZeroDiv}, \texttt{phiSetup}, \texttt{phiSetupInv},
+  \texttt{phiSetup\_left\_inv}, \texttt{phiSetup\_right\_inv},
+  \texttt{unique\_intercept\_for\_slope}.
+\item
+  \texttt{lean/ITPoK/ManyToOne.lean}: \texttt{offsetEncode},
+  \texttt{offsetDecodeSlope}, \texttt{offset\_bijection\_left},
+  \texttt{silent\_join\_identity}, \texttt{post\_join\_q\_to\_one},
+  \texttt{linear\_add\_preserves\_join},
+  \texttt{linear\_scale\_preserves\_join}.
+\item
+  \texttt{lean/ITPoK/OneShotZK.lean}: \texttt{psi1S}, \texttt{psi1SInv},
+  \texttt{psi1S\_left\_inv}, \texttt{psi1S\_right\_inv},
+  \texttt{mul\_gate\_expansion}, \texttt{simulator\_always\_accepts}.
+\item
+  \texttt{lean/ITPoK/QuadraticSoundness.lean}: \texttt{quadEval},
+  \texttt{diff\_of\_squares}, \texttt{quad\_sub\_factor},
+  \texttt{quadratic\_at\_most\_two\_roots},
+  \texttt{minimax\_tightness\_witness}, \texttt{kappa\_formula\_exact},
+  \texttt{kappa\_17\_exact}.
+\item
+  \texttt{lean/ITPoK/AppendixAF17.lean}:
+  \texttt{appendix\_a\_witness\_valid}, \texttt{appendix\_a\_k\_values},
+  \texttt{appendix\_a\_d\_values}, \texttt{appendix\_a\_closing},
+  \texttt{appendix\_a\_joined\_K}, \texttt{appendix\_a\_residuals},
+  \texttt{appendix\_a\_17\_to\_1\_pre\_join},
+  \texttt{appendix\_a\_17\_to\_1\_post\_join}.
+\end{itemize}
+
+To rebuild and verify all 15 Lean jobs from source:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Users/rosario/work/NIST{-}ENI6MA/quantum{-}immunity{-}lab/lean}
+\ExtensionTok{lake}\NormalTok{ build}
+\end{Highlighting}
+\end{Shaded}
+
+Expected result: \texttt{Build\ completed\ successfully\ (15\ jobs).}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Appendix B: Reproducing the Lab via Public Binaries and
+Evidence
+Logs}\label{appendix-b-reproducing-the-lab-via-public-binaries-and-evidence-logs}
+
+The standalone binary-only public release resides at
+\texttt{quantum-immunity-public-release/} and publishes stripped
+\texttt{arm64} Mach-O executables with zero source code:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ /Users/rosario/work/NIST{-}ENI6MA/quantum{-}immunity{-}public{-}release}
+\ExtensionTok{shasum} \AttributeTok{{-}a}\NormalTok{ 256 }\AttributeTok{{-}c}\NormalTok{ SHA256SUMS.txt}
+\ExtensionTok{./run{-}lab.sh}
+\end{Highlighting}
+\end{Shaded}
+
+Running \texttt{./run-lab.sh} executes four verified stages:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Binary Checksum Verification:} Confirms SHA-256 digests of all
+  6 binaries (\texttt{itpok-deal}, \texttt{itpok-prove},
+  \texttt{itpok-verify}, \texttt{itpok-simulate},
+  \texttt{itpok-view-law}, \texttt{itpok-lab}).
+\item
+  \textbf{8-Experiment Guided Lab
+  (\texttt{itpok-lab\ -\/-evidence-dir\ ./evidence}):} Logs 24 SHA-256
+  hash-chained validation steps to
+  \texttt{evidence/evidence-log.ndjson}, preserves the Experiment 4
+  ledger in \texttt{evidence/nonce-journal.ndjson}, writes
+  \texttt{evidence/validation-report.md}, and emits
+  \texttt{evidence/manifest.json}.
+\item
+  \textbf{HTTP6.org-Styled PDF Report Generation
+  (\texttt{generate-report.py}):} Independently replays both SHA-256
+  chains from genesis \texttt{0\^{}64}, aborts on any mismatch, and
+  renders the 8-page Letter PDF
+  \texttt{evidence/ITPOK-LAB-VALIDATION-REPORT.pdf}.
+\item
+  \textbf{End-to-End CLI Walkthrough:} Executes
+  \texttt{itpok-deal\ -\/-demo-f17}, \texttt{itpok-prove},
+  \texttt{itpok-verify} (\texttt{ACCEPT}), replay \texttt{itpok-verify}
+  (\texttt{REJECT} with \texttt{opened\_delta:\ false}),
+  \texttt{itpok-simulate\ -\/-field\ q1}, and \texttt{itpok-view-law}.
+\end{enumerate}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{Appendix C: Verified Empirical Evidence
+Snapshot}\label{appendix-c-verified-empirical-evidence-snapshot}
+
+Recorded from the verified release execution of
+\texttt{quantum-immunity-public-release/run-lab.sh}:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Total Evidence Steps:} \texttt{24\ /\ 24\ PASS}
+\item
+  \textbf{Evidence Chain Genesis:}
+  \texttt{0000000000000000000000000000000000000000000000000000000000000000}
+\item
+  \textbf{Evidence Chain Tip Hash:}
+  \texttt{811da8dd21b0c9439cc1d9af0ae1d812f76505fc92b762718a9011823236608c}
+\item
+  \textbf{Nonce Ledger Replay:} \texttt{2} entries
+  (\texttt{seq\ 0:\ STATE\_BURNED}, \texttt{seq\ 1:\ STATE\_RETIRED},
+  \texttt{verdict:\ ACCEPT}), tip
+  \texttt{695f56bc78b1fcabc9672b9775c6d071527d5b5461ed291a87cfb25ae19e2301}
+\item
+  \textbf{Appendix A Exact Trace (\(\mathbb{F}_{17}\)):} \(\Delta = 5\),
+  \(k = [15, 5, 2, 3]\), \(v = [11, 7, 9]\), \(d = [2, 3, 14]\),
+  \(\chi_0 = 3\), \((U, V, \tau_0) = (14, 7, 10)\), \(K = [8, 3, 4]\),
+  \(B_0 = 4\), \(W(\Delta) = 15\), \(\mathrm{fg} = 0\),
+  \(\mathrm{ds}_0 = 0\)
+\item
+  \textbf{Pre-Join \& Post-Join Ambiguity:} \texttt{17/17} unique
+  intercepts pre-join and \texttt{17/17} unique intercepts post-join
+\item
+  \textbf{Production Profiles (\(g = 3\), \(D = 7\)):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(Q_1 = 2^{130} - 5\): \texttt{E6SHP1} = \texttt{246\ B},
+    \texttt{E6SHV1} = \texttt{144\ B}, \texttt{Pi\_1S} =
+    \texttt{378\ B}, \(\kappa_{Q_1} \approx 2^{-128.42}\),
+    \texttt{ACCEPT}
+  \item
+    \(Q_2 = 2^{194} - 33\): \texttt{E6SHP1} = \texttt{358\ B},
+    \texttt{E6SHV1} = \texttt{208\ B}, \texttt{Pi\_1S} =
+    \texttt{450\ B}, \(\kappa_{Q_2} \approx 2^{-192.42}\),
+    \texttt{ACCEPT}
+  \end{itemize}
+\item
+  \textbf{Exhaustive View-Law Audits:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \(\mathbb{F}_5\) honest (\texttt{625} shares): \texttt{L1\ =\ 0},
+    \(I = 0.000000000000\) bits, shared = \texttt{625/625}
+  \item
+    \(\mathbb{F}_5\) fixed-blinder control (\texttt{25} shares):
+    \texttt{L1\ =\ 24}, \(I = 0.480000\) bits, shared = \texttt{13/25}
+  \item
+    \(\mathbb{F}_{17}\) honest (\texttt{4,913} tuples):
+    \texttt{L1\ =\ 0}, \(I = 0.000000000000\) bits, shared =
+    \texttt{289/289}
+  \end{itemize}
+\item
+  \textbf{Quadratic Soundness Sweep (\(\mathbb{F}_{17}\)):}
+  \texttt{33/289\ =\ 0.114187\ \textless{}=\ kappa\_17\ =\ 49/289\ =\ 0.169550};
+  tightness witness \(F(\Delta) = 7\Delta(\Delta - 1)\) has exact roots
+  \texttt{{[}0,\ 1{]}}
+\item
+  \textbf{Generated PDF Validation Report:}
+  \texttt{ITPOK-LAB-VALIDATION-REPORT.pdf} (\texttt{8} pages, Letter
+  \texttt{612\ x\ 792\ pts}, \texttt{892,204} bytes, SHA-256
+  \texttt{b13549191bd99080814175d05e1e2f2ccf1e2b2fff27abaaea226ffee021a830})
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{References}\label{references}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  C. E. Shannon, \emph{Communication Theory of Secrecy Systems}, Bell
+  System Technical Journal, Vol. 28, No.~4, pp.~656 to 715, 1949.
+\item
+  C. W. Helstrom, \emph{Quantum Detection and Estimation Theory},
+  Journal of Statistical Physics, Vol. 1, pp.~231 to 252, 1969.
+\item
+  A. S. Holevo, \emph{Bounds for the Quantity of Information Transmitted
+  by a Quantum Communication Channel}, Problems of Information
+  Transmission, Vol. 9, No.~3, pp.~177 to 183, 1973.
+\item
+  T. M. Cover and J. A. Thomas, \emph{Elements of Information Theory},
+  2nd Edition, Wiley, 2006.
+\item
+  M. A. Nielsen and I. L. Chuang, \emph{Quantum Computation and Quantum
+  Information}, Cambridge University Press, 2000.
+\item
+  P. W. Shor, \emph{Algorithms for Quantum Computation: Discrete
+  Logarithms and Factoring}, Proceedings of the 35th Annual Symposium on
+  Foundations of Computer Science (FOCS), pp.~124 to 134, 1994.
+\item
+  L. K. Grover, \emph{A Fast Quantum Mechanical Algorithm for Database
+  Search}, Proceedings of the 28th Annual ACM Symposium on Theory of
+  Computing (STOC), pp.~212 to 219, 1996.
+\item
+  D. R. Simon, \emph{On the Power of Quantum Computation}, Proceedings
+  of the 35th Annual Symposium on Foundations of Computer Science
+  (FOCS), pp.~116 to 123, 1994.
+\item
+  Team ENI6MA / Rosario Cybernetics, \emph{Quantum Immunity of
+  Information-Theoretic Proofs of Knowledge}, Companion Pre-Print White
+  Paper, December 2026.
+\end{enumerate}
+
+\end{document}

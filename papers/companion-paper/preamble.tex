@@ -1,0 +1,57 @@
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\definecolor{itpokblue}{HTML}{174EA6}
+\definecolor{itpokaccent}{HTML}{155AB4}
+\definecolor{itpokgray}{HTML}{4A5B7A}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=itpokblue,
+  urlcolor=itpokaccent,
+  citecolor=itpokblue,
+  breaklinks=true,
+  pdftitle={Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge},
+  pdfauthor={Team ENI6MA / Rosario Cybernetics},
+  pdfsubject={Companion Monograph: Shannon Theory, Quantum Post-Processing Bounds, Lean 4 Proofs, and Reproducible Binary Verification},
+  pdfkeywords={ITPoK, Quantum Immunity, Shannon Perfect Secrecy, Holevo Bound, Helstrom Bound, Data Processing Inequality, Lean 4}
+}
+
+% Balanced paragraph & heading spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.5pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+\allowdisplaybreaks
+\clubpenalty=150
+\widowpenalty=150
+\displaywidowpenalty=150
+\tolerance=1600
+\hbadness=2000
+
+\titlespacing*{\section}{0pt}{13pt plus 3pt minus 2pt}{4.5pt plus 1pt}
+\titlespacing*{\subsection}{0pt}{9.5pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titlespacing*{\subsubsection}{0pt}{7pt plus 2pt minus 1pt}{2pt plus 1pt}
+
+% Running headers and footers
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{itpokgray}{Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge}}
+\fancyhead[R]{\small\textcolor{itpokgray}{ENI6MA / Rosario Cybernetics}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% macOS XeLaTeX Unicode-friendly typography matching the master pre-print
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{Georgia}
+\setsansfont{Helvetica Neue}
+\setmonofont{Menlo}[Scale=0.86]

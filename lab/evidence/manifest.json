@@ -1,0 +1,11 @@
+{
+  "lab": "quantum-immunity-lab",
+  "paper": "Quantum Immunity of Information-Theoretic Proofs of Knowledge",
+  "lean_toolchain": "leanprover/lean4:v4.37.1",
+  "total_steps": 24,
+  "passed_steps": 24,
+  "genesis_prev": "0000000000000000000000000000000000000000000000000000000000000000",
+  "chain_tip_hash": "811da8dd21b0c9439cc1d9af0ae1d812f76505fc92b762718a9011823236608c",
+  "evidence_log_sha256": "2bce224d7f43aa6e266b9077da8bd334314e171bd26411e7e1d315b4ff1769b5",
+  "validation_report_sha256": "43cb069ef63f163f40d70099783c707bb1773f538aa9a645887d47006a1ee524"
+}
