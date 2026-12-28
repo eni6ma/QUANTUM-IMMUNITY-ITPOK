@@ -1,0 +1,793 @@
+=== NIST IR 8214C twin-slot reviewer suite ===
+timestamp: 20261221-185931
+crate: implementation
+evidence: work
+workdir: /Users/rosario/work/test-results/nist-eni6ma-twin/nist-slots-20261221-185931
+bin: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING/bin/darwin-arm64
+host: Darwin arm64
+derive_chi is a function of frozen offsets; it is not Theorem 6.1
+CHANNEL_ONLY does not establish I=0
+N1.4 ML-DSA is not implemented; ban remains
+post-ACCEPT receipt: LMS.Verify / XMSS.Verify over public M; Finish is not reopened
+=== 1. native deal/signer/verifier present ===
+[PASS] native deal/signer/verifier present
+=== 2. rws6dv kat-verify 14/14 ===
+[SKIP] kat-verify requires the algebraic baseline crate, which is outside this filing folder
+=== 3. Interactive S3 session ===
+=== interactive S3 session 20261221-185931 ===
+workdir: /Users/rosario/work/test-results/nist-eni6ma-twin/nist-slots-20261221-185931/binary-honest
+{"status":"ISSUED","nonce_dec":"1797908371313734000000","nonce_hex":"000000000000006176fda9fba8391d80","sid":"79bdb87713ffe659acab50a2f69473eb","allocation_id":"cbc406ce34562ee5bcff5ab701b875fc","pool_hash":"54466776a6efc92bfcae5763d90dce353389e85f8844c4f14e9c871c867c0961"}
+[PERF] stage=interactive-deal n=1 wall_s=0.01 max_rss_kb=2608 proofs_per_s=100.000 s_per_proof=0.010000 exit=0
+REFUSED ERR_CUSTODY
+REFUSED ERR_CUSTODY
+RESERVED
+[PERF] stage=interactive-commit n=1 wall_s=0.00 max_rss_kb=2480 proofs_per_s=inf s_per_proof=0.000000 exit=0
+CHALLENGE
+[PERF] stage=interactive-challenge n=1 wall_s=0.00 max_rss_kb=2608 proofs_per_s=inf s_per_proof=0.000000 exit=0
+RESPONDED
+[PERF] stage=interactive-respond n=1 wall_s=0.00 max_rss_kb=2448 proofs_per_s=inf s_per_proof=0.000000 exit=0
+ACCEPT
+[PERF] stage=interactive-finish n=1 wall_s=0.01 max_rss_kb=2704 proofs_per_s=100.000 s_per_proof=0.010000 exit=0
+ERR_ALLOCATION_STATE circuit_check_skipped=1 ledger_before=RETIRED ledger_after=RETIRED
+replay_exit:1
+deal_exit:0 custody1_exit:0 custody2_exit:0
+commit_exit:0 challenge_exit:0 respond_exit:0 finish_exit:0
+[PASS] B.2.2 interactive custody ACCEPT replay
+=== 4. View-law enumerator (no NDJSON required) ===
+{"field":5,"scope":"full_deal","challenge":"adaptive","shares_checked":625,"laws_equal":true,"sim_equal":true,"I_num":0,"I":0}
+{"field":5,"scope":"full_deal","challenge":"uniform","shares_checked":625,"laws_equal":true,"sim_equal":true,"I_num":0,"I":0}
+{"field":17,"scope":"atlas_share","delta":4,"chi":2,"tuples":4913,"laws_equal":true,"sim_equal":true,"I_num":0,"I":0}
+{"field":17,"scope":"atlas_keys","delta_chi_enumerated":true,"shares_checked":289,"laws_equal":true,"sim_equal":true,"I_num":0,"I":0}
+{"field":5,"control":"fixed_blinder","shared_tuples":9,"laws_equal":false,"I_positive":true}
+[PERF] stage=view-law wall_s=0.45 max_rss_kb=3952 exit=0
+[PASS] view-law enumerator
+=== 5. cells --stage dv-s7 ===
+=== B.2.3 DV-1 honest ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v6/share.bin
+DV-1 joined verifier 1 pid=43742 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v1/share.bin
+DV-1 local pid=43742 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v1/share.bin alpha=1 honest=571192049804249836002581742296979207726 submitted=571192049804249836002581742296979207726
+DV-1 joined verifier 2 pid=43743 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v2/share.bin
+DV-1 local pid=43743 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v2/share.bin alpha=2 honest=1228006027038406419723325311900071592516 submitted=1228006027038406419723325311900071592516
+DV-1 joined verifier 3 pid=43744 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v3/share.bin
+DV-1 local pid=43744 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v3/share.bin alpha=3 honest=718770501201666079763479886688415897464 submitted=718770501201666079763479886688415897464
+DV-1 joined verifier 4 pid=43745 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v4/share.bin
+DV-1 local pid=43745 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v4/share.bin alpha=4 honest=514072977160732852431291503995296557302 submitted=514072977160732852431291503995296557302
+DV-1 joined verifier 5 pid=43746 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v5/share.bin
+DV-1 local pid=43746 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v5/share.bin alpha=5 honest=723371492098556920181507771426925160943 submitted=723371492098556920181507771426925160943
+DV-1 joined verifier 6 pid=43747 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v6/share.bin
+DV-1 local pid=43747 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v6/share.bin alpha=6 honest=94994615514334611615377866862440451481 submitted=94994615514334611615377866862440451481
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-honest/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 fault verifier 3 ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v6/share.bin
+DV-1 joined verifier 1 pid=43748 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v1/share.bin
+DV-1 local pid=43748 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v1/share.bin alpha=1 honest=922010139367466021159035750476139507372 submitted=922010139367466021159035750476139507372
+DV-1 joined verifier 2 pid=43749 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v2/share.bin
+DV-1 local pid=43749 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v2/share.bin alpha=2 honest=721580400077265074306916969868966231876 submitted=721580400077265074306916969868966231876
+DV-1 joined verifier 3 pid=43750 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v3/share.bin
+DV-1 local pid=43750 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v3/share.bin alpha=3 honest=666177637755668766688864168240613183604 submitted=666177637755668766688864168240613183605
+DV-1 joined verifier 4 pid=43751 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v4/share.bin
+DV-1 local pid=43751 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v4/share.bin alpha=4 honest=662139240345194851696599425926140526829 submitted=662139240345194851696599425926140526829
+DV-1 joined verifier 5 pid=43752 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v5/share.bin
+DV-1 local pid=43752 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v5/share.bin alpha=5 honest=615802595788361082721844823260608425824 submitted=615802595788361082721844823260608425824
+DV-1 joined verifier 6 pid=43753 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v6/share.bin
+DV-1 local pid=43753 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v6/share.bin alpha=6 honest=433505092027685213156322440579077044862 submitted=433505092027685213156322440579077044862
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-fault3/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[3],"fault_verifier":3,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 wrong statement ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v6/share.bin
+DV-1 joined verifier 1 pid=43759 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v1/share.bin
+DV-1 local pid=43759 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v1/share.bin alpha=1 honest=544311040262361815706334454910901204954 submitted=544311040262361815706334454910901204954
+DV-1 joined verifier 2 pid=43760 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v2/share.bin
+DV-1 local pid=43760 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v2/share.bin alpha=2 honest=644555795166913470070716773126373086880 submitted=644555795166913470070716773126373086880
+DV-1 joined verifier 3 pid=43761 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v3/share.bin
+DV-1 local pid=43761 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v3/share.bin alpha=3 honest=436082907009769441457669290267031333776 submitted=436082907009769441457669290267031333776
+DV-1 joined verifier 4 pid=43762 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v4/share.bin
+DV-1 local pid=43762 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v4/share.bin alpha=4 honest=368477650887174280509887221409644765598 submitted=368477650887174280509887221409644765598
+DV-1 joined verifier 5 pid=43765 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v5/share.bin
+DV-1 local pid=43765 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v5/share.bin alpha=5 honest=891325301895372537870065781630982202302 submitted=891325301895372537870065781630982202302
+DV-1 joined verifier 6 pid=43766 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v6/share.bin
+DV-1 local pid=43766 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v6/share.bin alpha=6 honest=1093081667446854910327401756280739618025 submitted=1093081667446854910327401756280739618025
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-stmt/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"REJECT","tilde_F0":"1046892834883623781575325550270919713861","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 two corrupt scalars ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v6/share.bin
+DV-1 joined verifier 1 pid=43772 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v1/share.bin
+DV-1 local pid=43772 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v1/share.bin alpha=1 honest=348710753094886003843910643424775064701 submitted=348710753094886003843910643424775064701
+DV-1 joined verifier 2 pid=43773 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v2/share.bin
+DV-1 local pid=43773 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v2/share.bin alpha=2 honest=904511737612988754501542710835989421112 submitted=904511737612988754501542710835989421113
+DV-1 joined verifier 3 pid=43774 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v3/share.bin
+DV-1 local pid=43774 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v3/share.bin alpha=3 honest=402601063078225135704378230831848369242 submitted=402601063078225135704378230831848369242
+DV-1 joined verifier 4 pid=43775 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v4/share.bin
+DV-1 local pid=43775 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v4/share.bin alpha=4 honest=300435774382019738890896091464702900738 submitted=300435774382019738890896091464702900738
+DV-1 joined verifier 5 pid=43776 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v5/share.bin
+DV-1 local pid=43776 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v5/share.bin alpha=5 honest=694343448732043301646076751059831161428 submitted=694343448732043301646076751059831161429
+DV-1 joined verifier 6 pid=43777 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v6/share.bin
+DV-1 local pid=43777 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v6/share.bin alpha=6 honest=319522195652212707701402238215438451321 submitted=319522195652212707701402238215438451321
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-two/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"REJECT_CORRUPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":25,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 honest ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v1/share.bin alpha=1 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v2/share.bin alpha=2 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v3/share.bin alpha=3 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v4/share.bin alpha=4 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v5/share.bin alpha=5 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v6/share.bin alpha=6 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v7/share.bin alpha=7 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v8/share.bin alpha=8 dealer_pid=43741
+DV-2 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v8/share.bin
+DV-2 joined verifier 1 pid=43778 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v1/share.bin
+DV-2 local pid=43778 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v1/share.bin alpha=1 s_honest=1067681285989224136241823852100943231520 s_sub=1067681285989224136241823852100943231520 F_honest=819487034615094932207283106358112829650 F_sub=819487034615094932207283106358112829650
+DV-2 joined verifier 2 pid=43779 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v2/share.bin
+DV-2 local pid=43779 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v2/share.bin alpha=2 s_honest=1097292746877672115810280446584761566077 s_sub=1097292746877672115810280446584761566077 F_honest=327373600634118182816945683277731953541 F_sub=327373600634118182816945683277731953541
+DV-2 joined verifier 3 pid=43780 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v3/share.bin
+DV-2 local pid=43780 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v3/share.bin alpha=3 s_honest=1126904207766120095378737041068579900634 s_sub=1126904207766120095378737041068579900634 F_honest=801164373312065658381861958575680611982 F_sub=801164373312065658381861958575680611982
+DV-2 joined verifier 4 pid=43781 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v4/share.bin
+DV-2 local pid=43781 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v4/share.bin alpha=4 s_honest=1156515668654568074947193635552398235191 s_sub=1156515668654568074947193635552398235191 F_honest=1320811357266604537230373961821288510607 F_sub=1320811357266604537230373961821288510607
+DV-2 joined verifier 5 pid=43782 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v5/share.bin
+DV-2 local pid=43782 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v5/share.bin alpha=5 s_honest=1186127129543016054515650230036216569748 s_sub=1186127129543016054515650230036216569748 F_honest=985058137660853056511472392217889141793 F_sub=985058137660853056511472392217889141793
+DV-2 joined verifier 6 pid=43783 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v6/share.bin
+DV-2 local pid=43783 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v6/share.bin alpha=6 s_honest=1215738590431464034084106824520034904305 s_sub=1215738590431464034084106824520034904305 F_honest=766654663702406445386479056757244260259 F_sub=766654663702406445386479056757244260259
+DV-2 joined verifier 7 pid=43784 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v7/share.bin
+DV-2 local pid=43784 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v7/share.bin alpha=7 s_honest=1245350051319912013652563419003853238862 s_sub=1245350051319912013652563419003853238862 F_honest=1284183629091101296660234019192749821208 F_sub=1284183629091101296660234019192749821208
+DV-2 joined verifier 8 pid=43785 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v8/share.bin
+DV-2 local pid=43785 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v8/share.bin alpha=8 s_honest=1274961512208359993221020013487671573419 s_sub=1274961512208359993221020013487671573419 F_honest=573886852466779938412282749012641918469 F_sub=573886852466779938412282749012641918469
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v1/eval.bin alpha=1
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v2/eval.bin alpha=2
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v3/eval.bin alpha=3
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v4/eval.bin alpha=4
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v5/eval.bin alpha=5
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v6/eval.bin alpha=6
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v7/eval.bin alpha=7
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-honest/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 fault verifier 6 ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v1/share.bin alpha=1 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v2/share.bin alpha=2 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v3/share.bin alpha=3 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v4/share.bin alpha=4 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v5/share.bin alpha=5 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v6/share.bin alpha=6 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v7/share.bin alpha=7 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v8/share.bin alpha=8 dealer_pid=43741
+DV-2 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v8/share.bin
+DV-2 joined verifier 1 pid=43786 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v1/share.bin
+DV-2 local pid=43786 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v1/share.bin alpha=1 s_honest=282047074446461785195192370413766837546 s_sub=282047074446461785195192370413766837546 F_honest=315693363855493085293597993166274054978 F_sub=315693363855493085293597993166274054978
+DV-2 joined verifier 2 pid=43787 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v2/share.bin
+DV-2 local pid=43787 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v2/share.bin alpha=2 s_honest=533081461849193991533257556681656407425 s_sub=533081461849193991533257556681656407425 F_honest=147276929395938841257670386250310664558 F_sub=147276929395938841257670386250310664558
+DV-2 joined verifier 3 pid=43788 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v3/share.bin
+DV-2 local pid=43788 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v3/share.bin alpha=3 s_honest=784115849251926197871322742949545977304 s_sub=784115849251926197871322742949545977304 F_honest=301261090122266093664994656458438755137 F_sub=301261090122266093664994656458438755137
+DV-2 joined verifier 4 pid=43789 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v4/share.bin
+DV-2 local pid=43789 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v4/share.bin alpha=4 s_honest=1035150236654658404209387929217435547183 s_sub=1035150236654658404209387929217435547183 F_honest=1268136717389522621715421490532791435393 F_sub=1268136717389522621715421490532791435393
+DV-2 joined verifier 5 pid=43790 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v5/share.bin
+DV-2 local pid=43790 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v5/share.bin alpha=5 s_honest=1286184624057390610547453115485325117062 s_sub=1286184624057390610547453115485325117062 F_honest=661402660896461302250869684826903962767 F_sub=661402660896461302250869684826903962767
+DV-2 joined verifier 6 pid=43791 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v6/share.bin
+DV-2 local pid=43791 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v6/share.bin alpha=6 s_honest=176089543776368963032019872026141841122 s_sub=176089543776368963032019872026141841131 F_honest=184499522961403230944810053470821630678 F_sub=184499522961403230944810053470821630689
+DV-2 joined verifier 7 pid=43792 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v7/share.bin
+DV-2 local pid=43792 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v7/share.bin alpha=7 s_honest=427123931179101169370085058294031411001 s_sub=427123931179101169370085058294031411001 F_honest=347578223644316158810263468992552043367 F_sub=347578223644316158810263468992552043367
+DV-2 joined verifier 8 pid=43793 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v8/share.bin
+DV-2 local pid=43793 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v8/share.bin alpha=8 s_honest=678158318581833375708150244561920980880 s_sub=678158318581833375708150244561920980880 F_honest=628786436603908344121792621847808774017 F_sub=628786436603908344121792621847808774017
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v1/eval.bin alpha=1
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v2/eval.bin alpha=2
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v3/eval.bin alpha=3
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v4/eval.bin alpha=4
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v5/eval.bin alpha=5
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v6/eval.bin alpha=6
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v7/eval.bin alpha=7
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-fault6/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[6],"fault_verifier":6,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 degree-2 prover share ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v1/share.bin alpha=1 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v2/share.bin alpha=2 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v3/share.bin alpha=3 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v4/share.bin alpha=4 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v5/share.bin alpha=5 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v6/share.bin alpha=6 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v7/share.bin alpha=7 dealer_pid=43741
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v8/share.bin alpha=8 dealer_pid=43741
+DV-2 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v8/share.bin
+DV-2 joined verifier 1 pid=43794 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v1/share.bin
+DV-2 local pid=43794 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v1/share.bin alpha=1 s_honest=916895168473329980631256376883187674085 s_sub=916895168473329980631256376883187674085 F_honest=605794751321717467505371049966251150981 F_sub=605794751321717467505371049966251150981
+DV-2 joined verifier 2 pid=43795 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v2/share.bin
+DV-2 local pid=43795 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v2/share.bin alpha=2 s_honest=579476820286971332032655282394702771185 s_sub=579476820286971332032655282394702771185 F_honest=323741023387877159792917462200671341573 F_sub=323741023387877159792917462200671341573
+DV-2 joined verifier 3 pid=43796 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v3/share.bin
+DV-2 local pid=43796 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v3/share.bin alpha=3 s_honest=847207916864490120781455874885764515242 s_sub=847207916864490120781455874885764515242 F_honest=942186032283605721235695868862005205493 F_sub=942186032283605721235695868862005205493
+DV-2 joined verifier 4 pid=43797 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v4/share.bin
+DV-2 local pid=43797 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v4/share.bin alpha=4 s_honest=358958990522132493024159724629300060437 s_sub=358958990522132493024159724629300060437 F_honest=629645344064137703310181754180875409412 F_sub=629645344064137703310181754180875409412
+DV-2 joined verifier 5 pid=43798 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v5/share.bin
+DV-2 local pid=43798 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v5/share.bin alpha=5 s_honest=475859508943652302614265261352382252589 s_sub=475859508943652302614265261352382252589 F_honest=1336700777819734477819816135204377337524 F_sub=1336700777819734477819816135204377337524
+DV-2 joined verifier 6 pid=43799 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v6/share.bin
+DV-2 local pid=43799 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v6/share.bin alpha=6 s_honest=1197909472129049549551772485055011091698 s_sub=1197909472129049549551772485055011091698 F_honest=1225474164219310757730069515542872472106 F_sub=1225474164219310757730069515542872472106
+DV-2 joined verifier 7 pid=43800 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v7/share.bin
+DV-2 local pid=43800 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v7/share.bin alpha=7 s_honest=1163979412394570379983182966010113731945 s_sub=1163979412394570379983182966010113731945 F_honest=710395780891599656538490136387510232268 F_sub=710395780891599656538490136387510232268
+DV-2 joined verifier 8 pid=43801 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v8/share.bin
+DV-2 local pid=43801 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v8/share.bin alpha=8 s_honest=374069329740214793908496704217690173330 s_sub=374069329740214793908496704217690173330 F_honest=332195981703794624523761649165312737789 F_sub=332195981703794624523761649165312737789
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v1/eval.bin alpha=1
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v2/eval.bin alpha=2
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v3/eval.bin alpha=3
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v4/eval.bin alpha=4
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v5/eval.bin alpha=5
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v6/eval.bin alpha=6
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v7/eval.bin alpha=7
+DV-2 combiner pid=43741 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv2-deg2/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"REJECT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+[PASS] DV-1 and DV-2 multiprocess
+=== S7 honest committee ===
+{"cell":"S7","committee":"honest","m":4,"t_D":1,"n":6,"prover_u_len":177,"verifier_shares":6,"round5_u_zeroized":true,"note":"share delivery is a channel premise; a dealer who keeps [u_j] defeats uniformity. Not a consensus protocol."}
+=== S7 honest online DV-1 consumes committee shares ===
+DV-1 committee bind u_len=177 mu_len=177 verifier_shares=6 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 joined verifier 1 pid=43802 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 local pid=43802 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 honest=693493126080776719350124792108239398052 submitted=693493126080776719350124792108239398052
+DV-1 joined verifier 2 pid=43803 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 local pid=43803 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 honest=1357198102713917690069985818456222177517 submitted=1357198102713917690069985818456222177517
+DV-1 joined verifier 3 pid=43804 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 local pid=43804 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 honest=1255552632889151491040377932587497913385 submitted=1255552632889151491040377932587497913385
+DV-1 joined verifier 4 pid=43805 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 local pid=43805 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 honest=1014123887279960554995594417772689026465 submitted=1014123887279960554995594417772689026465
+DV-1 joined verifier 5 pid=43806 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 local pid=43806 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 honest=1258479036559827314669928557282417937566 submitted=1258479036559827314669928557282417937566
+DV-1 joined verifier 6 pid=43807 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 local pid=43807 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 honest=1253055783718480348944175204660234221678 submitted=1253055783718480348944175204660234221678
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+{"cell":"S7","committee":"honest","online_dv1":"ACCEPT","consumed_committee_shares":6,"round5_u_zeroized":true,"uniformity_limit":"dealer who keeps [u_j] defeats uniformity"}
+=== S7 dealer index 2 corrupted; reconstruct u; reshare; online DV-1 ===
+S7 dealer 2 corrupt: reconstructed u by rs_decode u_len=177 reshared verifier_shares=6
+DV-1 committee bind u_len=177 mu_len=177 verifier_shares=6 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 dealer_pid=43741
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 dealer_pid=43741
+DV-1 combiner pid=43741 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43741 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 joined verifier 1 pid=43808 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 local pid=43808 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 honest=1333296807750669054078074341220960218422 submitted=1333296807750669054078074341220960218422
+DV-1 joined verifier 2 pid=43809 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 local pid=43809 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 honest=704620581512780844362799291836984258554 submitted=704620581512780844362799291836984258554
+DV-1 joined verifier 3 pid=43810 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 local pid=43810 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 honest=555194235998920176825009010099698664412 submitted=555194235998920176825009010099698664412
+DV-1 joined verifier 4 pid=43811 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 local pid=43811 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 honest=603981750554164149728540794806584288374 submitted=603981750554164149728540794806584288374
+DV-1 joined verifier 5 pid=43812 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 local pid=43812 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 honest=569947104523589861337231944755121982818 submitted=569947104523589861337231944755121982818
+DV-1 joined verifier 6 pid=43813 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 local pid=43813 share=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 honest=172054277252274409914919758742792600122 submitted=172054277252274409914919758742792600122
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v1/eval.bin alpha=1
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v2/eval.bin alpha=2
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v3/eval.bin alpha=3
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v4/eval.bin alpha=4
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v5/eval.bin alpha=5
+DV-1 combiner pid=43741 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/dv-s7-20261221-185931/dv/dv1-s7/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+{"cell":"S7","committee":"corrupt_dealer_2","online_dv1":"ACCEPT","consumed_committee_shares":6,"reconstructed_u":"rs_decode","reshared_verifier_shares":6,"round5_u_zeroized":true,"uniformity_limit":"dealer who keeps [u_j] defeats uniformity"}
+[PASS] S7 honest + corrupt dealer
+[PASS] cells dv-s7 stage complete
+distinct_local_pids=60
+[PASS] B.2.3 multiprocess DV and S7 committee shares
+=== 6. Full cells (Ascon + post-ACCEPT LMS/XMSS receipt) ===
+=== B.2.3 DV-1 honest ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v6/share.bin
+DV-1 joined verifier 1 pid=43856 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v1/share.bin
+DV-1 local pid=43856 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v1/share.bin alpha=1 honest=1061261628987668533626610641294370887027 submitted=1061261628987668533626610641294370887027
+DV-1 joined verifier 2 pid=43857 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v2/share.bin
+DV-1 local pid=43857 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v2/share.bin alpha=2 honest=300508949511791379378520227098353532904 submitted=300508949511791379378520227098353532904
+DV-1 joined verifier 3 pid=43858 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v3/share.bin
+DV-1 local pid=43858 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v3/share.bin alpha=3 honest=998004159096872767422116151736331261522 submitted=998004159096872767422116151736331261522
+DV-1 joined verifier 4 pid=43859 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v4/share.bin
+DV-1 local pid=43859 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v4/share.bin alpha=4 honest=989491584532401512509792090624396013496 submitted=989491584532401512509792090624396013496
+DV-1 joined verifier 5 pid=43860 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v5/share.bin
+DV-1 local pid=43860 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v5/share.bin alpha=5 honest=832974487975374137100938578632785421079 submitted=832974487975374137100938578632785421079
+DV-1 joined verifier 6 pid=43861 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v6/share.bin
+DV-1 local pid=43861 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v6/share.bin alpha=6 honest=1086456131582787163654946150631737116524 submitted=1086456131582787163654946150631737116524
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-honest/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 fault verifier 3 ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v6/share.bin
+DV-1 joined verifier 1 pid=43862 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v1/share.bin
+DV-1 local pid=43862 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v1/share.bin alpha=1 honest=1017242122847415904360759552837712469132 submitted=1017242122847415904360759552837712469132
+DV-1 joined verifier 2 pid=43863 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v2/share.bin
+DV-1 local pid=43863 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v2/share.bin alpha=2 honest=1203361924431689803046506344042506116866 submitted=1203361924431689803046506344042506116866
+DV-1 joined verifier 3 pid=43864 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v3/share.bin
+DV-1 local pid=43864 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v3/share.bin alpha=3 honest=976966922707369786145225111848411932444 submitted=976966922707369786145225111848411932445
+DV-1 joined verifier 4 pid=43865 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v4/share.bin
+DV-1 local pid=43865 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v4/share.bin alpha=4 honest=756664635629003943744900594489460905108 submitted=756664635629003943744900594489460905108
+DV-1 joined verifier 5 pid=43866 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v5/share.bin
+DV-1 local pid=43866 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v5/share.bin alpha=5 honest=961062581151140365933517530199684024100 submitted=961062581151140365933517530199684024100
+DV-1 joined verifier 6 pid=43867 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v6/share.bin
+DV-1 local pid=43867 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v6/share.bin alpha=6 honest=647638809544573288945562227486039432843 submitted=647638809544573288945562227486039432843
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-fault3/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[3],"fault_verifier":3,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 wrong statement ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v6/share.bin
+DV-1 joined verifier 1 pid=43868 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v1/share.bin
+DV-1 local pid=43868 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v1/share.bin alpha=1 honest=85814947674170113748500920514114895979 submitted=85814947674170113748500920514114895979
+DV-1 joined verifier 2 pid=43869 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v2/share.bin
+DV-1 local pid=43869 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v2/share.bin alpha=2 honest=309917881091942959676674652011508373014 submitted=309917881091942959676674652011508373014
+DV-1 joined verifier 3 pid=43870 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v3/share.bin
+DV-1 local pid=43870 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v3/share.bin alpha=3 honest=552289075639204739339945302343002461161 submitted=552289075639204739339945302343002461161
+DV-1 joined verifier 4 pid=43871 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v4/share.bin
+DV-1 local pid=43871 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v4/share.bin alpha=4 honest=591077371410894067455251071946058200149 submitted=591077371410894067455251071946058200149
+DV-1 joined verifier 5 pid=43872 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v5/share.bin
+DV-1 local pid=43872 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v5/share.bin alpha=5 honest=204431608501949558739530161258136629707 submitted=204431608501949558739530161258136629707
+DV-1 joined verifier 6 pid=43873 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v6/share.bin
+DV-1 local pid=43873 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v6/share.bin alpha=6 honest=531630094691063681763219200443771635383 submitted=531630094691063681763219200443771635383
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-stmt/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"REJECT","tilde_F0":"101831435290947586838485907413360990327","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-1 two corrupt scalars ===
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v6/share.bin
+DV-1 joined verifier 1 pid=43874 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v1/share.bin
+DV-1 local pid=43874 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v1/share.bin alpha=1 honest=967676011207671045839060010757945573440 submitted=967676011207671045839060010757945573440
+DV-1 joined verifier 2 pid=43875 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v2/share.bin
+DV-1 local pid=43875 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v2/share.bin alpha=2 honest=248013026223518295661909533519242841105 submitted=248013026223518295661909533519242841106
+DV-1 joined verifier 3 pid=43876 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v3/share.bin
+DV-1 local pid=43876 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v3/share.bin alpha=3 honest=909669931200470428679557622449855684836 submitted=909669931200470428679557622449855684836
+DV-1 joined verifier 4 pid=43877 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v4/share.bin
+DV-1 local pid=43877 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v4/share.bin alpha=4 honest=576787741556440708689019612807456603198 submitted=576787741556440708689019612807456603198
+DV-1 joined verifier 5 pid=43878 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v5/share.bin
+DV-1 local pid=43878 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v5/share.bin alpha=5 honest=956895875760603961047806129030936632213 submitted=956895875760603961047806129030936632214
+DV-1 joined verifier 6 pid=43879 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v6/share.bin
+DV-1 local pid=43879 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v6/share.bin alpha=6 honest=1035264816914627303406430936105041116265 submitted=1035264816914627303406430936105041116265
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-two/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"REJECT_CORRUPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":25,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 honest ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v1/share.bin alpha=1 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v2/share.bin alpha=2 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v3/share.bin alpha=3 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v4/share.bin alpha=4 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v5/share.bin alpha=5 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v6/share.bin alpha=6 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v7/share.bin alpha=7 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v8/share.bin alpha=8 dealer_pid=43855
+DV-2 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v8/share.bin
+DV-2 joined verifier 1 pid=43880 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v1/share.bin
+DV-2 local pid=43880 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v1/share.bin alpha=1 s_honest=686505420158536791251283874192473760031 s_sub=686505420158536791251283874192473760031 F_honest=1056639068501528323235211518409547889086 F_sub=1056639068501528323235211518409547889086
+DV-2 joined verifier 2 pid=43881 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v2/share.bin
+DV-2 local pid=43881 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v2/share.bin alpha=2 s_honest=49956476693646026517101747126032259348 s_sub=49956476693646026517101747126032259348 F_honest=746288492041810451690183409527923302135 F_sub=746288492041810451690183409527923302135
+DV-2 joined verifier 3 pid=43882 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v3/share.bin
+DV-2 local pid=43882 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v3/share.bin alpha=3 s_honest=774537000912509115636418049786663604484 s_sub=774537000912509115636418049786663604484 F_honest=695410334574115117990241370975985204627 F_sub=695410334574115117990241370975985204627
+DV-2 joined verifier 4 pid=43883 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v4/share.bin
+DV-2 local pid=43883 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v4/share.bin alpha=4 s_honest=137988057447618350902235922720222103801 s_sub=137988057447618350902235922720222103801 F_honest=396364939264688080594826770320597252973 F_sub=396364939264688080594826770320597252973
+DV-2 joined verifier 5 pid=43884 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v5/share.bin
+DV-2 local pid=43884 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v5/share.bin alpha=5 s_honest=862568581666481440021552225380853448937 s_sub=862568581666481440021552225380853448937 F_honest=384710008792771438339011405107166262068 F_sub=384710008792771438339011405107166262068
+DV-2 joined verifier 6 pid=43885 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v6/share.bin
+DV-2 local pid=43885 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v6/share.bin alpha=6 s_honest=226019638201590675287370098314411948254 s_sub=226019638201590675287370098314411948254 F_honest=1333111282599361383414516973710962135387 F_sub=1333111282599361383414516973710962135387
+DV-2 joined verifier 7 pid=43886 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v7/share.bin
+DV-2 local pid=43886 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v7/share.bin alpha=7 s_honest=950600162420453764406686400975043293390 s_sub=950600162420453764406686400975043293390 F_honest=422994278768458246643737686734292103443 F_sub=422994278768458246643737686734292103443
+DV-2 joined verifier 8 pid=43887 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v8/share.bin
+DV-2 local pid=43887 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v8/share.bin alpha=8 s_honest=314051218955562999672504273908601792707 s_sub=314051218955562999672504273908601792707 F_honest=1327490712745855081288747175674403420435 F_sub=1327490712745855081288747175674403420435
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v1/eval.bin alpha=1
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v2/eval.bin alpha=2
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v3/eval.bin alpha=3
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v4/eval.bin alpha=4
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v5/eval.bin alpha=5
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v6/eval.bin alpha=6
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v7/eval.bin alpha=7
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-honest/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 fault verifier 6 ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v1/share.bin alpha=1 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v2/share.bin alpha=2 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v3/share.bin alpha=3 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v4/share.bin alpha=4 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v5/share.bin alpha=5 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v6/share.bin alpha=6 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v7/share.bin alpha=7 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v8/share.bin alpha=8 dealer_pid=43855
+DV-2 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v8/share.bin
+DV-2 joined verifier 1 pid=43888 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v1/share.bin
+DV-2 local pid=43888 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v1/share.bin alpha=1 s_honest=39108076050705020985744420723016299669 s_sub=39108076050705020985744420723016299669 F_honest=1059047894970290635571880975965388683932 F_sub=1059047894970290635571880975965388683932
+DV-2 joined verifier 2 pid=43889 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v2/share.bin
+DV-2 local pid=43889 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v2/share.bin alpha=2 s_honest=363023924486191443935235409716385499669 s_sub=363023924486191443935235409716385499669 F_honest=678100753949919582065772091349432642483 F_sub=678100753949919582065772091349432642483
+DV-2 joined verifier 3 pid=43890 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v3/share.bin
+DV-2 local pid=43890 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v3/share.bin alpha=3 s_honest=686939772921677866884726398709754699669 s_sub=686939772921677866884726398709754699669 F_honest=1225407287524627831766450548451414104081 F_sub=1225407287524627831766450548451414104081
+DV-2 joined verifier 4 pid=43891 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v4/share.bin
+DV-2 local pid=43891 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v4/share.bin alpha=4 s_honest=1010855621357164289834217387703123899669 s_sub=1010855621357164289834217387703123899669 F_honest=1103356118829881084816295189422056135425 F_sub=1103356118829881084816295189422056135425
+DV-2 joined verifier 5 pid=43892 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v5/share.bin
+DV-2 local pid=43892 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v5/share.bin alpha=5 s_honest=1334771469792650712783708376696493099669 s_sub=1334771469792650712783708376696493099669 F_honest=338480374290173097398999718098940111681 F_sub=338480374290173097398999718098940111681
+DV-2 joined verifier 6 pid=43893 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v6/share.bin
+DV-2 local pid=43893 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v6/share.bin alpha=6 s_honest=297557850544383281879700935962789453850 s_sub=297557850544383281879700935962789453859 F_honest=726944403623313614509292202933631803402 F_sub=726944403623313614509292202933631803413
+DV-2 joined verifier 7 pid=43894 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v7/share.bin
+DV-2 local pid=43894 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v7/share.bin alpha=7 s_honest=621473698979869704829191924956158653850 s_sub=621473698979869704829191924956158653850 F_honest=535512629109700887308660861010516080172 F_sub=535512629109700887308660861010516080172
+DV-2 joined verifier 8 pid=43895 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v8/share.bin
+DV-2 local pid=43895 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v8/share.bin alpha=8 s_honest=945389547415356127778682913949527853850 s_sub=945389547415356127778682913949527853850 F_honest=91554136331625021309067279882214380802 F_sub=91554136331625021309067279882214380802
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v1/eval.bin alpha=1
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v2/eval.bin alpha=2
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v3/eval.bin alpha=3
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v4/eval.bin alpha=4
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v5/eval.bin alpha=5
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v6/eval.bin alpha=6
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v7/eval.bin alpha=7
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-fault6/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[6],"fault_verifier":6,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+=== B.2.3 DV-2 degree-2 prover share ===
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v1/share.bin alpha=1 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v2/share.bin alpha=2 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v3/share.bin alpha=3 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v4/share.bin alpha=4 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v5/share.bin alpha=5 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v6/share.bin alpha=6 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v7/share.bin alpha=7 dealer_pid=43855
+DV-2 dealer wrote share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v8/share.bin alpha=8 dealer_pid=43855
+DV-2 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-2 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v1/share.bin
+DV-2 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v2/share.bin
+DV-2 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v3/share.bin
+DV-2 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v4/share.bin
+DV-2 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v5/share.bin
+DV-2 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v6/share.bin
+DV-2 spawn verifier 7 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v7/share.bin
+DV-2 spawn verifier 8 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v8/share.bin
+DV-2 joined verifier 1 pid=43896 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v1/share.bin
+DV-2 local pid=43896 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v1/share.bin alpha=1 s_honest=141959988379980048111355230686807533914 s_sub=141959988379980048111355230686807533914 F_honest=534444179144252153237622880483018032609 F_sub=534444179144252153237622880483018032609
+DV-2 joined verifier 2 pid=43897 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v2/share.bin
+DV-2 local pid=43897 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v2/share.bin alpha=2 s_honest=264284175549237904664821840952161208619 s_sub=264284175549237904664821840952161208619 F_honest=767283519437947824414187962173723480633 F_sub=767283519437947824414187962173723480633
+DV-2 joined verifier 3 pid=43898 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v3/share.bin
+DV-2 local pid=43898 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v3/share.bin alpha=3 s_honest=1257757390587881668347397725171589594020 s_sub=1257757390587881668347397725171589594020 F_honest=393277109726219703392090761899696810319 F_sub=393277109726219703392090761899696810319
+DV-2 joined verifier 4 pid=43899 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v4/share.bin
+DV-2 local pid=43899 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v4/share.bin alpha=4 s_honest=400120698128403631452086023890946998479 s_sub=400120698128403631452086023890946998479 F_honest=446545446210837132235926737558915854698 F_sub=446545446210837132235926737558915854698
+DV-2 joined verifier 5 pid=43900 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v5/share.bin
+DV-2 local pid=43900 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v5/share.bin alpha=5 s_honest=413633033538311501685883596564379113634 s_sub=413633033538311501685883596564379113634 F_honest=974293458579170725750961197328264243078 F_sub=974293458579170725750961197328264243078
+DV-2 joined verifier 6 pid=43901 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v6/share.bin
+DV-2 local pid=43901 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v6/share.bin alpha=6 s_honest=1298294396817605279048790443191885939485 s_sub=1298294396817605279048790443191885939485 F_honest=71663003816910845875097638599112676356 F_sub=71663003816910845875097638599112676356
+DV-2 joined verifier 7 pid=43902 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v7/share.bin
+DV-2 local pid=43902 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v7/share.bin alpha=7 s_honest=331845852598777255833809704319321784394 s_sub=331845852598777255833809704319321784394 F_honest=1083362166123309199191836665275337277244 F_sub=1083362166123309199191836665275337277244
+DV-2 joined verifier 8 pid=43903 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v8/share.bin
+DV-2 local pid=43903 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v8/share.bin alpha=8 s_honest=236546336249335139747938239400832339999 s_sub=236546336249335139747938239400832339999 F_honest=749482009253866480494256888892318099029 F_sub=749482009253866480494256888892318099029
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v1/eval.bin alpha=1
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v2/eval.bin alpha=2
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v3/eval.bin alpha=3
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v4/eval.bin alpha=4
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v5/eval.bin alpha=5
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v6/eval.bin alpha=6
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v7/eval.bin alpha=7
+DV-2 combiner pid=43855 read published scalars path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv2-deg2/v8/eval.bin alpha=8
+{"cell":"DV-2","n":8,"t":1,"f":1,"verdict":"REJECT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+[PASS] DV-1 and DV-2 multiprocess
+=== S7 honest committee ===
+{"cell":"S7","committee":"honest","m":4,"t_D":1,"n":6,"prover_u_len":177,"verifier_shares":6,"round5_u_zeroized":true,"note":"share delivery is a channel premise; a dealer who keeps [u_j] defeats uniformity. Not a consensus protocol."}
+=== S7 honest online DV-1 consumes committee shares ===
+DV-1 committee bind u_len=177 mu_len=177 verifier_shares=6 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 joined verifier 1 pid=43909 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 local pid=43909 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 honest=318866094076090233975965131503221324015 submitted=318866094076090233975965131503221324015
+DV-1 joined verifier 2 pid=43910 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 local pid=43910 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 honest=260841656986927498358657227699140773755 submitted=260841656986927498358657227699140773755
+DV-1 joined verifier 3 pid=43911 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 local pid=43911 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 honest=889277994790770759572478369852285370988 submitted=889277994790770759572478369852285370988
+DV-1 joined verifier 4 pid=43912 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 local pid=43912 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 honest=545267478178371276334833779773036445844 submitted=545267478178371276334833779773036445844
+DV-1 joined verifier 5 pid=43913 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 local pid=43913 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 honest=292161413207988015070125538725921020091 submitted=292161413207988015070125538725921020091
+DV-1 joined verifier 6 pid=43914 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 local pid=43914 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 honest=1193311105937879942202755727975466115497 submitted=1193311105937879942202755727975466115497
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+{"cell":"S7","committee":"honest","online_dv1":"ACCEPT","consumed_committee_shares":6,"round5_u_zeroized":true,"uniformity_limit":"dealer who keeps [u_j] defeats uniformity"}
+=== S7 dealer index 2 corrupted; reconstruct u; reshare; online DV-1 ===
+S7 dealer 2 corrupt: reconstructed u by rs_decode u_len=177 reshared verifier_shares=6
+DV-1 committee bind u_len=177 mu_len=177 verifier_shares=6 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 dealer_pid=43855
+DV-1 dealer wrote committee share path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 dealer_pid=43855
+DV-1 combiner pid=43855 holds no verifier share during local evaluation; bin=/var/folders/f1/_jlm457d6ts_f77gqp7z08q40000gn/T/cursor-sandbox-cache/4d6b26603007df60f31c9fcacc3d9785/cargo-target/release/cells
+DV-1 spawn verifier 1 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 spawn verifier 2 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 spawn verifier 3 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 spawn verifier 4 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 spawn verifier 5 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 spawn verifier 6 dealer_pid=43855 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 joined verifier 1 pid=43915 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin
+DV-1 local pid=43915 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/share.bin alpha=1 honest=623479046879400408497428234816231447397 submitted=623479046879400408497428234816231447397
+DV-1 joined verifier 2 pid=43916 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin
+DV-1 local pid=43916 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/share.bin alpha=2 honest=1048918485084299701143686483613779371888 submitted=1048918485084299701143686483613779371888
+DV-1 joined verifier 3 pid=43917 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin
+DV-1 local pid=43917 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/share.bin alpha=3 honest=543274298824567857971839566767639224891 submitted=543274298824567857971839566767639224891
+DV-1 joined verifier 4 pid=43918 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin
+DV-1 local pid=43918 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/share.bin alpha=4 honest=1095761407677582566721949164106952149462 submitted=1095761407677582566721949164106952149462
+DV-1 joined verifier 5 pid=43919 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin
+DV-1 local pid=43919 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/share.bin alpha=5 honest=612206328169459953573581666279640751200 submitted=612206328169459953573581666279640751200
+DV-1 joined verifier 6 pid=43920 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin
+DV-1 local pid=43920 share=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/share.bin alpha=6 honest=1081823979877577706266798753114846173161 submitted=1081823979877577706266798753114846173161
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v1/eval.bin alpha=1
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v2/eval.bin alpha=2
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v3/eval.bin alpha=3
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v4/eval.bin alpha=4
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v5/eval.bin alpha=5
+DV-1 combiner pid=43855 read published scalar path=/Users/rosario/work/test-results/nist-eni6ma-twin/cells-20261221-185931/dv/dv1-s7/v6/eval.bin alpha=6
+{"cell":"DV-1","n":6,"t":1,"f":1,"verdict":"ACCEPT","tilde_F0":"0","blamed_alphas":[],"fault_verifier":0,"multiprocess":true,"note":"combiner is rs_decode; not a consensus protocol"}
+{"cell":"S7","committee":"corrupt_dealer_2","online_dv1":"ACCEPT","consumed_committee_shares":6,"reconstructed_u":"rs_decode","reshared_verifier_shares":6,"round5_u_zeroized":true,"uniformity_limit":"dealer who keeps [u_j] defeats uniformity"}
+[PASS] S7 honest + corrupt dealer
+ascon pin=e5649146159d8dc13ce38fd04cdd39f2c380dcd02c32fb56bca60495d0c51e36 profile=RW-S6-ASCON-130 inputs=128 muls=19466 D=19595 outputs=384
+ascon ACCEPT path verdict=ACCEPT (key knowledge, not AEAD)
+ascon wrong-statement verdict=REJECT
+[PASS] N3.2 Ascon ACCEPT + REJECT
+=== N1.4 ban / post-ACCEPT public LMS/XMSS receipt ===
+N1.4 ML-DSA is not implemented because the ML-DSA ban remains. No ML-DSA-65 path is added, called, vendored, or logged as a signature.
+The later receipt is LMS.Verify or XMSS.Verify over public M. Finish is not reopened. The receipt is not Finish and not a Class N CLOSED slot.
+Later consensus (BFT / multi-party agreement beyond 2-of-3 E6AJ and DV rs_decode) is out of scope and can be added later. External verifiers remain other copies of the public twin.
+lms_signer: LMS OK scheme=LMS-SHA256-M32-H15-W4 q=0 next=1 sig_bytes=2668 keygen_s=14.707 leaves=32768
+xmss_signer: XMSS OK scheme=XMSS-SHA2_16_256 idx=0 next=1 sig_bytes=2692 keygen_s=128.789 leaves=65536
+{"receipt":"post-ACCEPT-public","lms":"LMS-SHA256-M32-H15-W4","lms_verified":true,"lms_bytes":2668,"xmss":"XMSS-SHA2_16_256","xmss_verified":true,"xmss_bytes":2692,"later_reader":true,"finish_reopened":false,"signed_objects":"public_M","no_witness":true,"n1_4_mldsa":"NOT_IMPLEMENTED_BAN"}
+{"restore_fw":0,"open":"RollbackDetected","second_signature":"none","surviving_witnesses":3}
+{"restore_fw":1,"open":"RollbackDetected","second_signature":"none","surviving_witnesses":2}
+{"restore_fw":2,"open":"RollbackDetected","second_signature":"none","surviving_witnesses":1}
+{"restore_fw":3,"open":"CELL_OPEN","second_signature":"none_cell_open_stale_consistent","surviving_witnesses":0}
+objects remain distinct: approval_record, nonce, allocation, decision flag, LMS signature, XMSS signature, public receipt M.
+EUF-CMA stays with the LMS/XMSS signers. 2-of-3 E6AJ is witness quorum, not BFT consensus.
+later-reader LMS.Verify and XMSS.Verify returned true; Finish was not reopened; receipt is not ML-DSA.
+[PASS] post-ACCEPT LMS+XMSS public receipt; N1.4 not implemented (ML-DSA ban)
+[PASS] cells complete
+[PASS] N3.2 Ascon and post-ACCEPT LMS+XMSS receipt; N1.4 NOT_IMPLEMENTED_BAN
+=== 7. SHA-256 one-shot honest ACCEPT ===
+=== SHA-256 one-shot smoke 20261221-185931 ===
+circuit=sha256-q130.json N=1
+{"status":"DEALT","count":1,"first_nonce":"1797908590221811000000","first_sid":"4b1fbd91fddbcaae3cd118d06ec89a8a"}
+[PERF] stage=sha256-deal n=1 wall_s=0.34 max_rss_kb=71488 proofs_per_s=2.941 s_per_proof=0.340000 exit=0
+{"status":"PROVED","alloc":"00000","payload":"/Users/rosario/work/test-results/nist-eni6ma-twin/sha256-smoke-20261221-185931/outbox/00000.payload"}
+[PERF] stage=sha256-prove n=1 wall_s=100.38 max_rss_kb=79632 proofs_per_s=0.010 s_per_proof=100.380000 exit=0
+BURN nonce=1797908590221811000000 durable=1 then_verify=1 verdict=ACCEPT opened_delta=1 circuit_checked=1 delivery=single
+[PERF] stage=sha256-validate n=1 wall_s=117.05 max_rss_kb=77072 proofs_per_s=0.009 s_per_proof=117.050000 exit=0
+deal_exit=0
+prove_exit=0
+validate_exit=0
+[PASS] 00000: LMS.Verify=true finish_reopened=0 mldsa=0
+receipts_verified=1 failed=0 finish_reopened=0 mldsa=0
+[PASS] later-reader LMS/XMSS receipt verify; Finish not reopened; not ML-DSA
+[PASS] N3.3 SHA-256 honest ACCEPT
+=== 8. SHA-256 one-shot --flip-digest-bit 1 REJECT ===
+=== SHA-256 one-shot wrong-statement REJECT 20261221-185931 ===
+circuit=sha256-q130.json flip-digest-bit=1 N=1
+{"status":"DEALT","count":1,"first_nonce":"1797908808257873000000","first_sid":"2aa2ef37682da7aa618649ff74e07a53"}
+{"status":"PROVED","alloc":"00000","payload":"/Users/rosario/work/test-results/nist-eni6ma-twin/sha256-reject-20261221-185931/outbox/00000.payload"}
+BURN nonce=1797908808257873000000 durable=1 then_verify=1 verdict=REJECT opened_delta=1 circuit_checked=1 delivery=single
+deal_exit=0
+prove_exit=0
+validate_exit=1
+[PASS] N3.3 SHA-256 wrong-statement REJECT
+=== 9. Counted one-shot ACCEPT receipts, later-reader verify, replay refusal ===
+=== receipt one-shot N=8 20261221-185931 ===
+height LMS H15 leaves=32768; XMSS H16 leaves=65536; covers N=20000
+{"status":"DEALT","count":8,"first_nonce":"1797909022494216000000","first_sid":"6f6aa8ddfda642c23a864a96a60b60b1"}
+[PERF] stage=receipt-deal n=8 wall_s=0.11 max_rss_kb=2768 proofs_per_s=72.727 s_per_proof=0.013750 exit=0
+{"status":"PROVED","count":8}
+[PERF] stage=receipt-prove-batch n=8 wall_s=0.12 max_rss_kb=2832 proofs_per_s=66.667 s_per_proof=0.015000 exit=0
+{"status":"VALIDATED","delivery":"batch","rows":8,"accept":8}
+[PERF] stage=receipt-validate-batch n=8 wall_s=18.50 max_rss_kb=37120 proofs_per_s=0.432 s_per_proof=2.312500 exit=0
+[PASS] 00000: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00001: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00002: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00003: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00004: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00005: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00006: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00007: LMS.Verify=true finish_reopened=0 mldsa=0
+receipts_verified=8 failed=0 finish_reopened=0 mldsa=0
+[PASS] later-reader LMS/XMSS receipt verify; Finish not reopened; not ML-DSA
+[PERF] stage=receipt-later-reader n=8 wall_s=0.15 max_rss_kb=23056 proofs_per_s=53.333 s_per_proof=0.018750 exit=0
+ERR_ALLOCATION_STATE circuit_check_skipped=1 opened_delta=0 delivery=single {"kind":"replay","nonce_dec":"1797909022494216000000","nonce_hex":"000000000000006176fffa3a6d899200","sid_hex":"6f6aa8ddfda642c23a864a96a60b60b1","verdict":"ERR_ALLOCATION_STATE","circuit_checked":false,"opened_delta":false,"delivery":"single"}
+deal_exit=0 prove_exit=0 validate_exit=0 verify_exit=0 replay_exit=1
+sig_before=14f57112bf584caa7cbd47aecbbe1ca6d9753679877e1d36aa1f026b853ad3a6
+sig_after=14f57112bf584caa7cbd47aecbbe1ca6d9753679877e1d36aa1f026b853ad3a6
+[PASS] counted ACCEPT receipts verified; replay refused without second signature
+[PASS] verify-nist-slots.sh complete

@@ -1,0 +1,45 @@
+=== one-shot N=8 Mon Dec 21 19:10:44 PST 2026 ===
+filing: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING
+bin: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING/bin/darwin-arm64
+workdir: /Users/rosario/work/test-results/nist-eni6ma-twin/n8-20261221-191044
+circuit: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING/implementation/circuits/s3-geometry-q130.json
+hbs_script: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING/scripts/pq_hbs_sign.py
+host: Darwin arm64
+{"status":"DEALT","count":8,"first_nonce":"1797909044061398000000","first_sid":"b92e11168965e921dc3b3ed56053d4ea"}
+[PERF] stage=deal n=8 wall_s=0.09 max_rss_kb=2816 proofs_per_s=88.889 s_per_proof=0.011250 exit=0
+{"status":"PROVED","count":8}
+[PERF] stage=prove-batch n=8 wall_s=0.08 max_rss_kb=2832 proofs_per_s=100.000 s_per_proof=0.010000 exit=0
+{"status":"VALIDATED","delivery":"batch","rows":8,"accept":8}
+[PERF] stage=validate-batch n=8 wall_s=18.64 max_rss_kb=34560 proofs_per_s=0.429 s_per_proof=2.330000 exit=0
+honest=8
+burn=8
+accept=8 unique_nonces=8 unique_sids=8
+journal_lines=16
+journal_burned=8
+journal_retired=8
+journal_row0_state=BURNED verdict=''
+journal_row1_state=RETIRED verdict='ACCEPT'
+[PASS] burn-then-verify journal order
+=== replay outbox/00000.payload ===
+ERR_ALLOCATION_STATE circuit_check_skipped=1 opened_delta=0 delivery=single {"kind":"replay","nonce_dec":"1797909044061398000000","nonce_hex":"000000000000006177000dd7edc26180","sid_hex":"b92e11168965e921dc3b3ed56053d4ea","verdict":"ERR_ALLOCATION_STATE","circuit_checked":false,"opened_delta":false,"delivery":"single"}
+replay_exit:1
+=== later-reader receipt verify ===
+[PASS] 00000: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00001: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00002: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00003: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00004: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00005: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00006: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00007: LMS.Verify=true finish_reopened=0 mldsa=0
+receipts_verified=8 failed=0 finish_reopened=0 mldsa=0
+[PASS] later-reader LMS/XMSS receipt verify; Finish not reopened; not ML-DSA
+[PERF] stage=later-reader-lms-verify n=8 wall_s=0.15 max_rss_kb=23088 proofs_per_s=53.333 s_per_proof=0.018750 exit=0
+[PERF] stage=outbox_bytes n=8 payload_bytes=41384 receipt_bytes=25208 other_bytes=0 total_public_bytes=66592
+[PERF] stage=outbox_bytes_per_proof n=8 payload_bytes=5173.0 receipt_bytes=3151.0 total_public_bytes=8324.0
+=== replay must not issue a second signature ===
+ERR_ALLOCATION_STATE circuit_check_skipped=1 opened_delta=0 delivery=single {"kind":"replay","nonce_dec":"1797909044061398000000","nonce_hex":"000000000000006177000dd7edc26180","sid_hex":"b92e11168965e921dc3b3ed56053d4ea","verdict":"ERR_ALLOCATION_STATE","circuit_checked":false,"opened_delta":false,"delivery":"single"}
+[PASS] replay left receipt sigma unchanged
+[PASS] one-shot N=8
+log: /Users/rosario/work/test-results/nist-eni6ma-twin/n8-20261221-191044.log.txt
+ndjson: /Users/rosario/work/test-results/nist-eni6ma-twin/n8-20261221-191044.ndjson

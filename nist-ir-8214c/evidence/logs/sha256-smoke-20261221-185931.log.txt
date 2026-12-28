@@ -1,0 +1,12 @@
+=== SHA-256 one-shot smoke 20261221-185931 ===
+circuit=sha256-q130.json N=1
+{"status":"DEALT","count":1,"first_nonce":"1797908590221811000000","first_sid":"4b1fbd91fddbcaae3cd118d06ec89a8a"}
+[PERF] stage=sha256-deal n=1 wall_s=0.34 max_rss_kb=71488 proofs_per_s=2.941 s_per_proof=0.340000 exit=0
+{"status":"PROVED","alloc":"00000","payload":"/Users/rosario/work/test-results/nist-eni6ma-twin/sha256-smoke-20261221-185931/outbox/00000.payload"}
+[PERF] stage=sha256-prove n=1 wall_s=100.38 max_rss_kb=79632 proofs_per_s=0.010 s_per_proof=100.380000 exit=0
+BURN nonce=1797908590221811000000 durable=1 then_verify=1 verdict=ACCEPT opened_delta=1 circuit_checked=1 delivery=single
+[PERF] stage=sha256-validate n=1 wall_s=117.05 max_rss_kb=77072 proofs_per_s=0.009 s_per_proof=117.050000 exit=0
+deal_exit=0
+prove_exit=0
+validate_exit=0
+[PASS] N3.3 SHA-256 honest ACCEPT

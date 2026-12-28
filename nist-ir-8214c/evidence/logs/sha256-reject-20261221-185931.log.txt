@@ -1,0 +1,9 @@
+=== SHA-256 one-shot wrong-statement REJECT 20261221-185931 ===
+circuit=sha256-q130.json flip-digest-bit=1 N=1
+{"status":"DEALT","count":1,"first_nonce":"1797908808257873000000","first_sid":"2aa2ef37682da7aa618649ff74e07a53"}
+{"status":"PROVED","alloc":"00000","payload":"/Users/rosario/work/test-results/nist-eni6ma-twin/sha256-reject-20261221-185931/outbox/00000.payload"}
+BURN nonce=1797908808257873000000 durable=1 then_verify=1 verdict=REJECT opened_delta=1 circuit_checked=1 delivery=single
+deal_exit=0
+prove_exit=0
+validate_exit=1
+[PASS] N3.3 SHA-256 wrong-statement REJECT

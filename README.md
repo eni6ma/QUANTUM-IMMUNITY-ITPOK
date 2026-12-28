@@ -41,6 +41,8 @@ Every PDF inside this repository is ready to read offline:
 | [HOW-QUANTUM-IMMUNITY-IS-ACHIEVED-COMPANION.pdf](papers/companion-paper/HOW-QUANTUM-IMMUNITY-IS-ACHIEVED-COMPANION.pdf) | 9 | **Companion Monograph.** *Achieving Quantum Immunity Through Information-Theoretic Proofs of Knowledge.* Step-by-step derivation from Shannon (1949), Data Processing, Helstrom (1969), and Holevo (1973), linked to Lean 4 and lab reproduction appendices. |
 | [ITPOK-LAB-VALIDATION-REPORT.pdf](lab/evidence/ITPOK-LAB-VALIDATION-REPORT.pdf) | 8 | **Lab Validation Evidence Report.** HTTP6.org-styled multi-page PDF generated directly from the verified 24-step hash-chained evidence bundle, pairing every runtime check to its paper equation and Lean 4 theorem. |
 | [ITPOK-QUANTUM-IMMUNITY-SLIDE-DECK.pdf](slides/ITPOK-QUANTUM-IMMUNITY-SLIDE-DECK.pdf) | 14 | **Illustrated 16:9 Slide Deck.** Visual briefing using 14 line-art plates covering theory, attack elimination, Lean 4 proofs, and lab reproduction. Paired with [SLIDE-DECK-TRANSCRIPT.md](slides/SLIDE-DECK-TRANSCRIPT.md). |
+| [NIST-IR8214C-VALIDATION-REPORT-20261221-191200.pdf](nist-ir-8214c/evidence/NIST-IR8214C-VALIDATION-REPORT-20261221-191200.pdf) | Report | **NIST IR 8214C Validation Report.** Cross-platform validation results, proof reports, and raw verification logs ([package index](nist-ir-8214c/README.md)). |
+| [ITPOK-NIST-IR8214C-CANDIDATE.pdf](nist-ir-8214c/reports/ITPOK-NIST-IR8214C-CANDIDATE.pdf) | Filing | **NIST IR 8214C Candidate Specification.** Threshold filing candidate PDF paired with pre-compiled binaries for `darwin`/`linux` (`arm64` & `amd64`). |
 
 ---
 
@@ -127,3 +129,6 @@ Verifies all repository SHA-256 checksums, confirms zero Rust/Cargo source files
 - [lab/generate-report.py](lab/generate-report.py): replays both SHA-256 chains from genesis `0^64` and renders the HTTP6.org-styled PDF.
 - `lab/bin/`: 6 stripped `arm64` Mach-O executables: `itpok-deal`, `itpok-prove`, `itpok-verify`, `itpok-simulate`, `itpok-view-law`, `itpok-lab` (zero Rust/Cargo source code shipped).
 - `lab/evidence/`: [evidence-log.ndjson](lab/evidence/evidence-log.ndjson) · [nonce-journal.ndjson](lab/evidence/nonce-journal.ndjson) · [manifest.json](lab/evidence/manifest.json) · [validation-report.md](lab/evidence/validation-report.md) · [ITPOK-LAB-VALIDATION-REPORT.pdf](lab/evidence/ITPOK-LAB-VALIDATION-REPORT.pdf)
+
+### NIST IR 8214C Validation Package (`nist-ir-8214c/`)
+- [nist-ir-8214c/README.md](nist-ir-8214c/README.md): multi-platform pre-compiled binaries (`darwin-arm64`, `darwin-amd64`, `linux-arm64`, `linux-amd64`: `cells`, `deal`, `signer`, `verifier`, `view-law`), validation report PDF/MD, candidate filing PDF, proof reports, and 8 raw `.log.txt` verification logs (zero source code).

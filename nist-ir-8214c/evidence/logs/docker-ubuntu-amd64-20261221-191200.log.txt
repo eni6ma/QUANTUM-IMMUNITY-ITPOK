@@ -1,0 +1,113 @@
+debconf: delaying package configuration, since apt-utils is not installed
+=== Ubuntu Docker linux/amd64 N=8 ===
+Tue Dec 22 03:12:04 UTC 2026
+Linux
+x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Python 3.12.3
+-rwxr-xr-x 1 root root 818752 Dec 22 02:38 /filing/bin/linux-amd64/deal
+-rwxr-xr-x 1 root root 827696 Dec 22 02:38 /filing/bin/linux-amd64/signer
+-rwxr-xr-x 1 root root 995264 Dec 22 02:38 /filing/bin/linux-amd64/verifier
+=== deal N=8 ===
+{"status":"DEALT","count":8,"first_nonce":"1797909124450031917000","first_sid":"8a7ad5de4c3f67de80c2a297daf0807b"}
+	Command being timed: "/filing/bin/linux-amd64/deal --count 8 --signer-dir /ev/docker-ubuntu-n8-20261221-191200/signer --verifier-dir /ev/docker-ubuntu-n8-20261221-191200/verifier --circuit /filing/implementation/circuits/s3-geometry-q130.json"
+	User time (seconds): 0.01
+	System time (seconds): 0.00
+	Percent of CPU this job got: 64%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3548
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 411
+	Voluntary context switches: 266
+	Involuntary context switches: 106
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 165
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== prove-batch ===
+{"status":"PROVED","count":8}
+	Command being timed: "/filing/bin/linux-amd64/signer prove-batch --signer-dir /ev/docker-ubuntu-n8-20261221-191200/signer --outbox /ev/docker-ubuntu-n8-20261221-191200/outbox"
+	User time (seconds): 0.02
+	System time (seconds): 0.00
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:00.03
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 3720
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 5
+	Minor (reclaiming a frame) page faults: 886
+	Voluntary context switches: 231
+	Involuntary context switches: 17
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 80
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== validate-batch ===
+{"status":"VALIDATED","delivery":"batch","rows":8,"accept":8}
+	Command being timed: "/filing/bin/linux-amd64/verifier validate-batch --verifier-dir /ev/docker-ubuntu-n8-20261221-191200/verifier --outbox /ev/docker-ubuntu-n8-20261221-191200/outbox --ledger /ev/docker-ubuntu-n8-20261221-191200/ledger --circuit /filing/implementation/circuits/s3-geometry-q130.json --ndjson /ev/docker-ubuntu-n8-20261221-191200.ndjson"
+	User time (seconds): 22.45
+	System time (seconds): 0.11
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:22.63
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 40800
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 7
+	Minor (reclaiming a frame) page faults: 67488
+	Voluntary context switches: 2017
+	Involuntary context switches: 419
+	Swaps: 0
+	File system inputs: 0
+	File system outputs: 4221
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
+=== later-reader ===
+[PASS] 00000: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00001: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00002: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00003: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00004: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00005: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00006: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00007: LMS.Verify=true finish_reopened=0 mldsa=0
+receipts_verified=8 failed=0 finish_reopened=0 mldsa=0
+[PASS] later-reader LMS/XMSS receipt verify; Finish not reopened; not ML-DSA
+=== replay ===
+ERR_ALLOCATION_STATE circuit_check_skipped=1 opened_delta=0 delivery=single {"kind":"replay","nonce_dec":"1797909124450031917000","nonce_hex":"0000000000000061770056f4ddba57c8","sid_hex":"8a7ad5de4c3f67de80c2a297daf0807b","verdict":"ERR_ALLOCATION_STATE","circuit_checked":false,"opened_delta":false,"delivery":"single"}
+replay_exit:1
+[PERF] stage=outbox_bytes n=8 payload_bytes=41384 other_or_receipt_bytes=25208 total_public_bytes=66592
+[PASS] docker ubuntu amd64 N=8

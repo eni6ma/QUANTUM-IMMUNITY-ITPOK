@@ -1,0 +1,19 @@
+=== interactive S3 session 20261221-185931 ===
+workdir: /Users/rosario/work/test-results/nist-eni6ma-twin/nist-slots-20261221-185931/binary-honest
+{"status":"ISSUED","nonce_dec":"1797908371313734000000","nonce_hex":"000000000000006176fda9fba8391d80","sid":"79bdb87713ffe659acab50a2f69473eb","allocation_id":"cbc406ce34562ee5bcff5ab701b875fc","pool_hash":"54466776a6efc92bfcae5763d90dce353389e85f8844c4f14e9c871c867c0961"}
+[PERF] stage=interactive-deal n=1 wall_s=0.01 max_rss_kb=2608 proofs_per_s=100.000 s_per_proof=0.010000 exit=0
+REFUSED ERR_CUSTODY
+REFUSED ERR_CUSTODY
+RESERVED
+[PERF] stage=interactive-commit n=1 wall_s=0.00 max_rss_kb=2480 proofs_per_s=inf s_per_proof=0.000000 exit=0
+CHALLENGE
+[PERF] stage=interactive-challenge n=1 wall_s=0.00 max_rss_kb=2608 proofs_per_s=inf s_per_proof=0.000000 exit=0
+RESPONDED
+[PERF] stage=interactive-respond n=1 wall_s=0.00 max_rss_kb=2448 proofs_per_s=inf s_per_proof=0.000000 exit=0
+ACCEPT
+[PERF] stage=interactive-finish n=1 wall_s=0.01 max_rss_kb=2704 proofs_per_s=100.000 s_per_proof=0.010000 exit=0
+ERR_ALLOCATION_STATE circuit_check_skipped=1 ledger_before=RETIRED ledger_after=RETIRED
+replay_exit:1
+deal_exit:0 custody1_exit:0 custody2_exit:0
+commit_exit:0 challenge_exit:0 respond_exit:0 finish_exit:0
+[PASS] B.2.2 interactive custody ACCEPT replay

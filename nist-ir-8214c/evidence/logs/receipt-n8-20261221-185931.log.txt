@@ -1,0 +1,23 @@
+=== receipt one-shot N=8 20261221-185931 ===
+height LMS H15 leaves=32768; XMSS H16 leaves=65536; covers N=20000
+{"status":"DEALT","count":8,"first_nonce":"1797909022494216000000","first_sid":"6f6aa8ddfda642c23a864a96a60b60b1"}
+[PERF] stage=receipt-deal n=8 wall_s=0.11 max_rss_kb=2768 proofs_per_s=72.727 s_per_proof=0.013750 exit=0
+{"status":"PROVED","count":8}
+[PERF] stage=receipt-prove-batch n=8 wall_s=0.12 max_rss_kb=2832 proofs_per_s=66.667 s_per_proof=0.015000 exit=0
+{"status":"VALIDATED","delivery":"batch","rows":8,"accept":8}
+[PERF] stage=receipt-validate-batch n=8 wall_s=18.50 max_rss_kb=37120 proofs_per_s=0.432 s_per_proof=2.312500 exit=0
+[PASS] 00000: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00001: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00002: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00003: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00004: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00005: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00006: LMS.Verify=true finish_reopened=0 mldsa=0
+[PASS] 00007: LMS.Verify=true finish_reopened=0 mldsa=0
+receipts_verified=8 failed=0 finish_reopened=0 mldsa=0
+[PASS] later-reader LMS/XMSS receipt verify; Finish not reopened; not ML-DSA
+[PERF] stage=receipt-later-reader n=8 wall_s=0.15 max_rss_kb=23056 proofs_per_s=53.333 s_per_proof=0.018750 exit=0
+ERR_ALLOCATION_STATE circuit_check_skipped=1 opened_delta=0 delivery=single {"kind":"replay","nonce_dec":"1797909022494216000000","nonce_hex":"000000000000006176fffa3a6d899200","sid_hex":"6f6aa8ddfda642c23a864a96a60b60b1","verdict":"ERR_ALLOCATION_STATE","circuit_checked":false,"opened_delta":false,"delivery":"single"}
+deal_exit=0 prove_exit=0 validate_exit=0 verify_exit=0 replay_exit=1
+sig_before=14f57112bf584caa7cbd47aecbbe1ca6d9753679877e1d36aa1f026b853ad3a6
+sig_after=14f57112bf584caa7cbd47aecbbe1ca6d9753679877e1d36aa1f026b853ad3a6

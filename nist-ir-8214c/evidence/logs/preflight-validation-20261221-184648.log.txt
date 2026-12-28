@@ -1,0 +1,9 @@
+=== preflight 20261221-184648 ===
+host: Darwin arm64
+filing: /Users/rosario/work/NIST-ENI6MA/ITPOK-NIST-IR8214C-FILING
+python: Python 3.13.7
+docker_server: linux/arm64
+ubuntu_image: ubuntu:24.04
+SHA256SUMS: all 13 OK
+binaries: darwin-arm64 darwin-amd64 linux-amd64 linux-arm64 deal/signer/verifier present
+[PASS] preflight binaries and SHA256SUMS
