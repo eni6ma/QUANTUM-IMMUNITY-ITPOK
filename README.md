@@ -36,6 +36,20 @@ Whether a reader approaches this repository as a cryptographer auditing Theorem 
 
 ---
 
+## Animated Briefing Video (14 Slides · 10:36 · 1.2× Audio)
+
+Watch the full narrated walkthrough covering split-custody setup, Shor/Grover/SNDL elimination, silent wire joining, Theorem 1 & Theorem 2, burn-before-validate durability, distributed S7 custody, Lean 4.37.1 proofs, and the reproducible binary lab:
+
+[![Watch the ITPoK Quantum Immunity Briefing Video](slides/ITPOK-BRIEFING-POSTER.png)](https://github.com/eni6ma/QUANTUM-IMMUNITY-ITPOK/raw/main/slides/ITPOK-QUANTUM-IMMUNITY-ANIMATED-1.2x.mp4)
+
+Direct stream / inline player URL:
+
+https://raw.githubusercontent.com/eni6ma/QUANTUM-IMMUNITY-ITPOK/main/slides/ITPOK-QUANTUM-IMMUNITY-ANIMATED-1.2x.mp4
+
+> Companion files: [Illustrated 16:9 Slide Deck (PDF)](slides/ITPOK-QUANTUM-IMMUNITY-SLIDE-DECK.pdf) · [Spoken Transcript](slides/SLIDE-DECK-TRANSCRIPT.md)
+
+---
+
 ## PDF Library (Start Here)
 
 Every PDF inside this repository is ready to read offline:
