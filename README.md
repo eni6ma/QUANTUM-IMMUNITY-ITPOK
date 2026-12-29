@@ -14,7 +14,13 @@ This repository presents and verifies a fundamentally different foundation: **on
 
 The central aim of this project is to solve six tightly coupled open problems simultaneously in one coherent, reproducible architecture:
 
-First, **eliminating quantum inversion and harvest-now-decrypt-later (SNDL) exposure.** Because the verifier share and the public proof envelope contain zero RSA moduli, zero cyclic group generators, zero elliptic-curve points, and zero unique preimages, neither Shor's algorithm nor Grover's algorithm has an applicable target. Archiving every proof envelope ever sent yields a permanent public record whose conditional mutual information with the witness equals zero identically ($I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0$). By composing Claude Shannon's perfect secrecy theorem (1949) with the quantum Data Processing Inequality, Helstrom's trace-distance bound (1969), and Holevo's bound (1973), every completely positive trace-preserving quantum channel, unitary circuit, ancilla register, and optimal measurement achieves exact guessing probability $1/2$.
+First, **eliminating quantum inversion and harvest-now-decrypt-later (SNDL) exposure.** Because the verifier share and the public proof envelope contain zero RSA moduli, zero cyclic group generators, zero elliptic-curve points, and zero unique preimages, neither Shor's algorithm nor Grover's algorithm has an applicable target. Archiving every proof envelope ever sent yields a permanent public record whose conditional mutual information with the witness equals zero identically:
+
+$$
+I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0
+$$
+
+By composing Claude Shannon's perfect secrecy theorem (1949) with the quantum Data Processing Inequality, Helstrom's trace-distance bound (1969), and Holevo's bound (1973), every completely positive trace-preserving quantum channel, unitary circuit, ancilla register, and optimal measurement achieves exact guessing probability $1/2$.
 
 Second, **avoiding witness reconstruction inside live validator memory.** Conventional zero-knowledge narratives often describe proving a statement while hiding the witness without separating two distinct operations: recovering the witness and recovering an algebraic representation sufficient to validate the computation. During one-shot verification, the prover sends only one-time-pad masked wire offsets $d_j = (v_j - u_j) \bmod Q$. Inside ephemeral RAM, the verifier computes $K_j^{\mathrm{dir}} = (k_j + d_j \cdot \Delta) \bmod Q$. The random slope term $u_j \cdot \Delta$ cancels algebraically, producing $\mu_j + v_j \cdot \Delta \pmod Q$. That single operation lets the verifier evaluate every linear and multiplicative gate across the entire circuit while preserving exact $Q$-to-$1$ indeterminacy over every single underlying wire value $v_j$.
 

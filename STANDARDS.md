@@ -64,7 +64,11 @@ This document maps the **Quantum Immunity of Information-Theoretic Proofs of Kno
 
 1. **Quantum Inversion of Public Keys (Shor):** Eliminated structurally by removing factoring, discrete logarithms, and elliptic-curve groups from the proof relation.
 2. **Unstructured Preimage Search (Grover):** Eliminated structurally by enforcing exact $Q$-to-$1$ fibers per row ($Q^D$ across the circuit) rather than unique preimages.
-3. **Harvest-Now-Decrypt-Later (SNDL):** Eliminated by exact distributional equality ($I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0$) across all public envelopes.
+3. **Harvest-Now-Decrypt-Later (SNDL):** Eliminated by exact distributional equality across all public envelopes:
+
+$$
+I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0
+$$
 4. **Live-RAM Witness Exposure:** Avoided via silent wire joining (`K_j = k_j + d_j * Delta`), leaving exact $Q$-to-$1$ witness indeterminacy in live validator RAM.
 5. **Single-Use Mask Reuse / Two-Time-Pad Collapse:** Enforced via durable burn-before-validate ledger commits (`STATE_BURNED` + `fsync`) strictly before opening verifier shares.
 6. **Non-Verifiable Proof Claims:** Resolved by shipping **24/24** hash-chained runtime checks paired directly to **24** axiom-audited Lean 4.37.1 theorems (`17/24` zero-axiom, `0 sorryAx`).

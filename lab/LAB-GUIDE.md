@@ -84,7 +84,11 @@ Using only $(\mathsf{sh}_V, \mathrm{sid}, \mathrm{nonce})$ and zero witness valu
 
 This verifies:
 
-1. $\mathbb{F}_5$ honest blinding ($625$ shares per witness): `L1 count distance = 0`, $I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0$ bits.
+1. $\mathbb{F}_5$ honest blinding ($625$ shares per witness): `L1 count distance = 0` and zero leakage:
+
+$$
+I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0 \text{ bits.}
+$$
 2. $\mathbb{F}_5$ fixed-blinder negative control ($u_* = \mu_* = 0$): strictly positive mutual information.
 3. $\mathbb{F}_{17}$ ($4{,}913$ tuples per witness over $w_0^2 = 9$): `L1 count distance = 0`, zero leakage.
 4. $\mathbb{F}_{17}$ quadratic soundness sweep over all $289$ $(\Delta, \chi_0)$ pairs confirming empirical cheating probability stays bounded by:
