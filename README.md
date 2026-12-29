@@ -14,7 +14,7 @@ This repository presents and verifies a fundamentally different foundation: **on
 
 The central aim of this project is to solve six tightly coupled open problems simultaneously in one coherent, reproducible architecture:
 
-First, **eliminating quantum inversion and harvest-now-decrypt-later (SNDL) exposure.** Because the verifier share and the public proof envelope contain zero RSA moduli, zero cyclic group generators, zero elliptic-curve points, and zero unique preimages, neither Shor's algorithm nor Grover's algorithm has an applicable target. Archiving every proof envelope ever sent yields a permanent public record whose conditional mutual information with the witness equals zero identically ```I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0```. By composing Claude Shannon's perfect secrecy theorem (1949) with the quantum Data Processing Inequality, Helstrom's trace-distance bound (1969), and Holevo's bound (1973), every completely positive trace-preserving quantum channel, unitary circuit, ancilla register, and optimal measurement achieves exact guessing probability $1/2$.
+First, **eliminating quantum inversion and harvest-now-decrypt-later (SNDL) exposure.** Because the verifier share and the public proof envelope contain zero RSA moduli, zero cyclic group generators, zero elliptic-curve points, and zero unique preimages, neither Shor's algorithm nor Grover's algorithm has an applicable target. Archiving every proof envelope ever sent yields a permanent public record whose conditional mutual information with the witness equals zero identically ($I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0$). By composing Claude Shannon's perfect secrecy theorem (1949) with the quantum Data Processing Inequality, Helstrom's trace-distance bound (1969), and Holevo's bound (1973), every completely positive trace-preserving quantum channel, unitary circuit, ancilla register, and optimal measurement achieves exact guessing probability $1/2$.
 
 Second, **avoiding witness reconstruction inside live validator memory.** Conventional zero-knowledge narratives often describe proving a statement while hiding the witness without separating two distinct operations: recovering the witness and recovering an algebraic representation sufficient to validate the computation. During one-shot verification, the prover sends only one-time-pad masked wire offsets $d_j = (v_j - u_j) \bmod Q$. Inside ephemeral RAM, the verifier computes $K_j^{\mathrm{dir}} = (k_j + d_j \cdot \Delta) \bmod Q$. The random slope term $u_j \cdot \Delta$ cancels algebraically, producing $\mu_j + v_j \cdot \Delta \pmod Q$. That single operation lets the verifier evaluate every linear and multiplicative gate across the entire circuit while preserving exact $Q$-to-$1$ indeterminacy over every single underlying wire value $v_j$.
 
@@ -62,22 +62,36 @@ This repository provides explicit technical alignment and verification artifacts
 ITPoK separates **witness confidentiality** (`Theorem 1`) from **proof soundness** (`Theorem 2`) over a prime field $\mathbb{F}_Q$ (teaching profile $Q = 17$; production profiles $Q_1 = 2^{130} - 5$ and $Q_2 = 2^{194} - 33$):
 
 1. **Split-Custody Affine Setup (`Eq. 1`, `Lemma 1`):**
-   $$k_j = (\mu_j + u_j \cdot \Delta) \bmod Q, \qquad \bar{\mu}_j = (k_j - \bar{u}_j \cdot \Delta) \bmod Q.$$
+
+   $$
+   k_j = (\mu_j + u_j \cdot \Delta) \bmod Q, \qquad \bar{\mu}_j = (k_j - \bar{u}_j \cdot \Delta) \bmod Q.
+   $$
+
    The prover holds `E6SHP1` carrying $(u, \mu)$; the verifier holds `E6SHV1` carrying $(\Delta, k)$. Every candidate slope matches exactly one intercept, yielding $H(u \mid \mathsf{sh}_V) = D \log_2 Q$.
 
 2. **One-Time-Pad Offsets & Silent Wire Joining (`Eq. 2`, `Eq. 5`, `Lemma 3`):**
-   $$d_j = (v_j - u_j) \bmod Q, \qquad K_j^{\mathrm{dir}} = (k_j + d_j \cdot \Delta) \bmod Q \equiv \mu_j + v_j \cdot \Delta \pmod Q.$$
+
+   $$
+   d_j = (v_j - u_j) \bmod Q, \qquad K_j^{\mathrm{dir}} = (k_j + d_j \cdot \Delta) \bmod Q \equiv \mu_j + v_j \cdot \Delta \pmod Q.
+   $$
+
    The slope $u_j \Delta$ cancels identically, enabling full circuit evaluation without isolating $v_j$.
 
 3. **Triangular Closing Blinding & Unconditional Secrecy (`Eq. 4`, `Theorem 1`):**
    Free blinding row $(u_*, \mu_*)$ is excluded from `Derive_chi` (`Eq. 3`), creating a triangular bijection giving exact distributional equality:
-   $$I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0.$$
+
+   $$
+   I(W; \mathsf{sh}_V, \tau_{\mathrm{tr}} \mid X) = 0.
+   $$
 
 4. **Lifting Shannon Equality to Quantum Immunity:**
    By the **Quantum Data Processing Inequality**, $I(W; \mathcal{E}(T) \mid X) \le 0$ for every CPTP quantum channel $\mathcal{E}$; by **Helstrom (1969)**, $D(\rho_0, \rho_1) = 0 \implies p_{\mathrm{succ}}^{\max} = 1/2$; by **Holevo (1973)**, $\chi = S(\rho) - S(\rho) = 0$.
 
 5. **Exact Minimax Quadratic Soundness (`Eq. 6`, `Eq. 13`, `Theorem 2`):**
-   $$\kappa_Q = \frac{1}{Q} + \Bigl(1 - \frac{1}{Q}\Bigr)\frac{2}{Q} = \frac{3}{Q} - \frac{2}{Q^2}.$$
+
+   $$
+   \kappa_Q = \frac{1}{Q} + \Bigl(1 - \frac{1}{Q}\Bigr)\frac{2}{Q} = \frac{3}{Q} - \frac{2}{Q^2}.
+   $$
    For $Q = 17$, $\kappa_{17} = 49/289 \approx 0.169550$ (empirical worst case `33/289 = 0.114187`; tightness witness $F(\Delta) = \chi_0 \Delta(\Delta - 1)$ vanishes at roots `0` and `1`).
 
 6. **Burn-Before-Validate Single-Use Lifecycle (`Algorithm 3`):**
